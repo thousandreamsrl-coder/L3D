@@ -1,0 +1,6 @@
+{
+  "name": "living3d-salone-virtual-stand",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" }
+}
