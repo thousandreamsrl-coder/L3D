@@ -92,9 +92,17 @@
   .chip-tour{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--black);font:600 14px/1 var(--sans);padding:12px 14px}
   .chip-tour i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.6s ease-in-out infinite}
   @keyframes blink{50%{opacity:.25}}
-  .hero-copy{background:var(--red);color:#fff;padding:36px var(--pad) 44px;display:grid;gap:22px;align-content:center}
+  .hero-copy{background:var(--red);color:#fff;padding:36px var(--pad) 32px;display:flex;flex-direction:column;gap:36px}
+  .hero-main{display:flex;flex-direction:column}
+  .hero-brands{padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.4)}
+  .partner-badge{align-self:flex-start;margin:0 0 22px;background:#fff;color:var(--red);font:700 13px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px}
+
+  .hero-main h1{text-wrap:balance}
+  .hero-main .lead{margin:22px 0 0;line-height:1.5;opacity:.94}
+  .hero-main .btns{margin-top:32px}
+  .hero-date{margin:0;padding-top:16px;border-top:1px solid rgba(255,255,255,.4);font-size:15px;letter-spacing:.02em}
   .hero-copy h1{color:#fff}
-  .hero-copy .lead{font-size:21px;max-width:600px}
+  .hero-copy .lead{font-size:19px;max-width:30em}
   .hero-brands{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .hero-brands img.l3d{height:32px;width:auto}
   .hero-brands .sep{width:1px;height:32px;background:#fff}
@@ -243,8 +251,9 @@
   .sticky .btn{width:100%}
 
   @media (max-width:599px){
-    .brands .sep,.brands img.sdm,.hero-brands .sep{display:none}
-    .hero-brands{flex-direction:column;align-items:flex-start;gap:12px}
+    .brands .sep,.brands img.sdm{display:none}
+    .hero-brands{flex-wrap:nowrap;gap:14px}
+    .hero-brands img.l3d{height:26px}.hero-brands .sep{height:26px}.hero-brands img.sdm{height:15px}
     .mesh{width:480px;height:320px}
     .mesh.tr{right:-240px;top:-110px}
   }
@@ -254,9 +263,18 @@
     .page{padding:0 24px}
     .block{padding:72px var(--pad)}
     .block + .block{margin-top:16px}
-    .hero{grid-template-columns:1.05fr 1fr;min-height:620px;margin-top:16px}
+    .hero{grid-template-columns:1.05fr 1fr;min-height:680px;margin-top:16px}
     .hero-media{aspect-ratio:auto;order:2}
-    .hero-copy{padding:56px var(--pad)}
+    .hero-copy{padding:64px var(--pad) 40px;justify-content:space-between}
+    .hero-brands{gap:26px}
+    .hero-brands img.l3d{height:42px}
+    .hero-brands .sep{height:42px}
+    .hero-brands img.sdm{height:25px}
+    .partner-badge{margin-bottom:28px;font-size:14px;padding:10px 16px}
+    .hero-main{margin:auto 0}
+    .hero-main h1{font-size:clamp(44px,4.6vw,62px);line-height:1.04;letter-spacing:-0.015em}
+    .hero-main .lead{margin-top:28px;font-size:20px;max-width:26em}
+    .hero-main .btns{margin-top:40px}
     .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
     .nums{grid-template-columns:repeat(4,1fr)}
     .num,.num:nth-child(odd),.num:nth-child(even){padding:22px 20px;border-right:1px solid var(--line)}
@@ -306,14 +324,16 @@
         <span class="sep" aria-hidden="true"></span>
         <img class="sdm" src="assets/salone-white.png" alt="Salone del Mobile.Milano" width="190" height="18">
       </div>
-      <p class="label" data-i18n="heroLabel"></p>
-      <h1 data-i18n="heroTitle"></h1>
-      <p class="lead" data-i18n="heroLead"></p>
-      <div class="btns">
-        <a class="btn btn-white js-form" href="#richiesta"><span data-i18n="ctaQuote"></span><span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#prezzi" data-i18n="ctaPrice"></a>
+      <div class="hero-main">
+        <p class="partner-badge"><span data-i18n="heroLabel"></span></p>
+        <h1 data-i18n="heroTitle"></h1>
+        <p class="lead" data-i18n="heroLead"></p>
+        <div class="btns">
+          <a class="btn btn-white js-form" href="#richiesta"><span data-i18n="ctaQuote"></span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#prezzi" data-i18n="ctaPrice"></a>
+        </div>
       </div>
-      <p class="date" data-i18n="heroDate"></p>
+      <p class="date hero-date" data-i18n="heroDate"></p>
     </div>
   </div>
 
