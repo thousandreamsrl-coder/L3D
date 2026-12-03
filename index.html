@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Virtual Stand · Salone del Mobile.Milano 2027 · Living3D</title>
-<meta name="description" content="Il Virtual Stand ufficiale del Salone del Mobile.Milano: il tuo stand mappato in 3D da Living3D, pubblicato nella galleria del Salone e online per 12 mesi.">
+<meta name="description" content="Virtual Stand Living3D per il Salone del Mobile.Milano: il gemello digitale in 3D del tuo stand, pubblicato nella galleria ufficiale del Salone e condivisibile sui tuoi canali digitali.">
 <meta name="theme-color" content="#FFFFFF">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +52,12 @@
   .brands img.l3d{height:28px;width:auto}
   .brands .sep{width:1px;height:28px;background:var(--line)}
   .brands img.sdm{height:16px;width:auto}
+  .top-r{display:flex;align-items:center;gap:10px;flex:none}
+  .top-pdf{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;background:var(--red);color:#fff;text-decoration:none;font:700 16px/1 var(--sans)}
+  .top-pdf small{font:600 12px/1 var(--sans);letter-spacing:.06em;opacity:.8}
+  .top-pdf:hover{background:#c40c00}
+  .top-pdf:focus-visible{outline:4px solid #000;outline-offset:3px}
+  @media (max-width:599px){.top-pdf span,.top-pdf small{display:none}.top-pdf{padding:0 12px}}
   .lang{display:flex;border:2px solid var(--black)}
   .lang button{font:700 16px/1 var(--sans);padding:12px 14px;min-width:52px;min-height:48px;border:0;background:#fff;color:var(--black);cursor:pointer}
   .lang button[aria-pressed="true"]{background:var(--black);color:#fff}
@@ -279,7 +285,8 @@
     .hero-main .lead{margin-top:28px;font-size:20px;max-width:26em}
     .hero-main .btns{margin-top:40px}
     .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-    .nums{grid-template-columns:repeat(4,1fr)}
+    #cose .two{grid-template-columns:5fr 7fr;align-items:center}
+    .nums{grid-template-columns:repeat(3,1fr)}
     .num,.num:nth-child(odd),.num:nth-child(even){padding:22px 20px;border-right:1px solid var(--line)}
     .num:first-child{padding-left:0}.num:last-child{border-right:0}
     .gal{grid-template-columns:repeat(4,1fr)}
@@ -304,9 +311,12 @@
       <span class="sep" aria-hidden="true"></span>
       <img class="sdm" src="assets/salone.png" alt="Salone del Mobile.Milano" width="170" height="16">
     </div>
+    <div class="top-r">
+    <a class="top-pdf js-pdf" href="assets/Living3D_VirtualStand_2027_IT.pdf" download><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg><span data-i18n="topPdf"></span><small>PDF</small></a>
     <div class="lang" role="group" aria-label="Lingua / Language">
       <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
       <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
     </div>
   </div>
 </header>
@@ -329,7 +339,7 @@
       </div>
       <div class="hero-main">
         <p class="partner-badge"><span data-i18n="heroLabel"></span></p>
-        <h1 data-i18n="heroTitle"></h1>
+        <h1 data-i18n="heroTitle" style="white-space:pre-line"></h1>
         <p class="lead" data-i18n="heroLead"></p>
         <div class="btns">
           <a class="btn btn-white js-form" href="#richiesta"><span data-i18n="ctaQuote"></span><span class="arr" aria-hidden="true">→</span></a>
@@ -371,7 +381,6 @@
         <div class="num"><b data-count="5">5</b><span data-i18n="n1"></span></div>
         <div class="num"><b data-count="170">170</b><span data-i18n="n2"></span></div>
         <div class="num"><b data-count="109">109</b><span data-i18n="n3"></span></div>
-        <div class="num"><b data-count="53">53</b><span data-i18n="n4"></span></div>
       </div>
       <p class="lead rv" data-i18n="galLead"></p>
       <div class="gal rv">
@@ -513,25 +522,25 @@
       cardLabel:"Tag prodotto",
       pins:[["Scheda di approfondimento","Materiali, finiture e misure del prodotto, senza uscire dal tour."],["Galleria immagini","Dettagli e ambientazioni di spazi e prodotti."],["Video","Prodotti e ambienti mostrati in movimento."]],
       pinAria:"Apri il tag: ",
-      heroLabel:"Partner esclusivo del Salone dal 2023",
-      heroTitle:"Il Virtual Stand ufficiale del Salone del Mobile.Milano",
-      heroLead:"Mappiamo il tuo stand in 3D durante la fiera. Il tour viene pubblicato nella galleria del Salone e resta online per 12 mesi.",
+      heroLabel:"Partner ufficiale del Salone dal 2023",
+      heroTitle:"Virtual Stand.\nIl tuo stand, con noi, vive tutto l’anno.",
+      heroLead:"Creiamo un gemello digitale in 3D del tuo stand durante la fiera. Il Virtual Stand viene pubblicato nella galleria ufficiale del Salone e rimane a tua disposizione per essere integrato e condiviso sui tuoi canali digitali.",
       heroDate:"13–18 aprile 2027 · Fiera Milano, Rho",
-      ctaQuote:"Richiedi un preventivo", ctaQuoteM:"Richiedi il preventivo", ctaPrice:"Quanto costa?",
-      whatLabel:"Il Virtual Stand",
+      ctaQuote:"Richiedi un preventivo", ctaQuoteM:"Richiedi il preventivo", ctaPrice:"Costi",
+      whatLabel:"Che cos’è il Virtual Stand",
       whatTitle:"Il tuo stand, visitabile online.",
       whatLead:"Una riproduzione digitale e interattiva del tuo stand. Chi non è venuto in fiera lo visita dal telefono o dal computer; chi è venuto lo ritrova.",
-      what1:"Si apre con un link o un QR code, senza app e senza visori.",
+      what1:"Si apre con un link o un QR code, senza bisogno di app.",
       what2:"Sui prodotti ci sono schede con foto, descrizioni e contatti.",
       what3:"Puoi metterlo sul tuo sito o mandarlo ai clienti.",
-      what4:"Resta online per 12 mesi.",
+      what4:"Resta online per 12 mesi, con possibilità di rinnovo.",
       tourAlt:"Stand Foscarini nel Virtual Stand, con la scheda di un prodotto aperta",
       tourCaption:"Foscarini · Salone del Mobile 2025 · interfaccia reale del tour",
       partLabel:"La partnership",
-      partTitle:"Dal 2023 Living3D è il partner esclusivo del Salone del Mobile.Milano per il servizio Virtual Stand.",
+      partTitle:"Dal 2023 Living3D è partner ufficiale del Salone del Mobile.Milano per il servizio Virtual Stand.",
       n1:"edizioni consecutive, dal 2023 al 2027", n2:"Virtual Stand realizzati, 2023–2026", n3:"espositori serviti, 2023–2026", n4:"espositori nel 2026",
-      galLead:"Ogni Virtual Stand è pubblicato sulla pagina ufficiale del Salone, con padiglione e numero dello stand.",
-      galLink:"Guarda la galleria sul sito del Salone",
+      galLead:"Oltre che sui tuoi canali digitali, il tuo Virtual Stand è pubblicato sulla pagina ufficiale Virtual Stand di salonemilano.it, con link diretto al virtual tour, accessibile a buyer e visitatori anche dopo la fiera.",
+      galLink:"Vai alla pagina Virtual Stand del Salone",
       howLabel:"Come funziona",
       howTitle:"Gestiamo tutto noi.",
       s1t:"Ci scrivi", s1:"Ci indichi i m² dello stand e ricevi il preventivo.",
@@ -540,7 +549,7 @@
       s4t:"Il tour è online", s4:"Ti consegniamo il link e lo pubblichiamo nella galleria del Salone.",
       band:"Consegna entro 48 ore dalla mappatura.",
       priceLabel:"Prezzi",
-      priceTitle:"Quanto costa?",
+      priceTitle:"Costi",
       priceLead:"Il prezzo dipende dalla superficie dello stand. Scrivi i metri quadri e vedi subito il totale.",
       inc1:"Navigazione 3D e 10 schede prodotto", inc2:"12 mesi online, con manutenzione", inc3:"Pubblicazione nella galleria del Salone", inc4:"Accessi e permesso fotografico Fiera Milano",
       calcLabel:"Quanti metri quadri è il tuo stand?",
@@ -555,7 +564,7 @@
       contactTitle:"Richiedi il tuo preventivo.",
       contactLead:"Lasciaci i dati del tuo stand: ti rispondiamo con il preventivo e tutte le informazioni per procedere.",
       ctaMail:"Scrivi una e-mail",
-      ctaPdf:"Scarica la presentazione",
+      ctaPdf:"Scarica la presentazione", topPdf:"Presentazione",
       also:"Su richiesta: schede prodotto avanzate, wishlist, landing page dedicata, Virtual Showroom, render e AI animation.",
       foot:"Virtual Stand · Salone del Mobile.Milano 2027",
       fCompany:"Azienda", fName:"Nome e cognome", fEmail:"E-mail", fPhone:"Telefono", opt:"(facoltativo)",
@@ -579,25 +588,25 @@
       cardLabel:"Product tag",
       pins:[["In-depth product card","Materials, finishes and dimensions, without leaving the tour."],["Image gallery","Close-ups and settings of spaces and products."],["Video","Products and spaces shown in motion."]],
       pinAria:"Open the tag: ",
-      heroLabel:"Exclusive partner of the Salone since 2023",
-      heroTitle:"The official Virtual Stand of the Salone del Mobile.Milano",
-      heroLead:"We map your stand in 3D during the fair. The tour is published in the Salone gallery and stays online for 12 months.",
+      heroLabel:"Official partner of the Salone since 2023",
+      heroTitle:"Virtual Stand.\nYour stand, with us, lives all year round.",
+      heroLead:"We create a 3D digital twin of your stand during the fair. The Virtual Stand is published in the Salone’s official gallery and remains available to you, ready to embed and share across your digital channels.",
       heroDate:"13–18 April 2027 · Fiera Milano, Rho",
-      ctaQuote:"Request a quote", ctaQuoteM:"Request the quote", ctaPrice:"How much is it?",
-      whatLabel:"The Virtual Stand",
+      ctaQuote:"Request a quote", ctaQuoteM:"Request the quote", ctaPrice:"Pricing",
+      whatLabel:"What is the Virtual Stand",
       whatTitle:"Your stand, open online.",
       whatLead:"A digital, interactive reproduction of your stand. Those who missed the fair can visit it from a phone or computer; those who came can see it again.",
-      what1:"It opens with a link or a QR code, no app or headset needed.",
+      what1:"It opens with a link or a QR code, no app needed.",
       what2:"Your products carry cards with photos, descriptions and contacts.",
       what3:"Put it on your website or send it to your clients.",
-      what4:"It stays online for 12 months.",
+      what4:"It stays online for 12 months, with the option to renew.",
       tourAlt:"The Foscarini stand in the Virtual Stand, with a product card open",
       tourCaption:"Foscarini · Salone del Mobile 2025 · actual tour interface",
       partLabel:"The partnership",
-      partTitle:"Since 2023, Living3D has been the exclusive partner of the Salone del Mobile.Milano for the Virtual Stand service.",
+      partTitle:"Since 2023, Living3D has been the official partner of the Salone del Mobile.Milano for the Virtual Stand service.",
       n1:"consecutive editions, from 2023 to 2027", n2:"Virtual Stands created, 2023–2026", n3:"exhibitors served, 2023–2026", n4:"exhibitors in 2026",
-      galLead:"Every Virtual Stand is published on the official Salone page, with its hall and stand number.",
-      galLink:"See the gallery on the Salone website",
+      galLead:"Besides your own digital channels, your Virtual Stand is published on the official Virtual Stand page of salonemilano.it, with a direct link to the virtual tour, open to buyers and visitors even after the fair.",
+      galLink:"Go to the Salone Virtual Stand page",
       howLabel:"How it works",
       howTitle:"We handle everything.",
       s1t:"Get in touch", s1:"Tell us the size of your stand in m² and receive a quote.",
@@ -606,7 +615,7 @@
       s4t:"Your tour goes live", s4:"You receive the link and we publish it in the Salone gallery.",
       band:"Delivered within 48 hours of the mapping.",
       priceLabel:"Prices",
-      priceTitle:"How much is it?",
+      priceTitle:"Pricing",
       priceLead:"The price depends on the size of your stand. Enter the square metres and see the total.",
       inc1:"3D navigation and 10 product cards", inc2:"12 months online, maintenance included", inc3:"Publication in the Salone gallery", inc4:"Fiera Milano access and photography permit",
       calcLabel:"How many square metres is your stand?",
@@ -621,7 +630,7 @@
       contactTitle:"Request your quote.",
       contactLead:"Tell us about your stand: we will reply with the quote and everything you need to go ahead.",
       ctaMail:"Send an e-mail",
-      ctaPdf:"Download the presentation",
+      ctaPdf:"Download the presentation", topPdf:"Presentation",
       also:"On request: advanced product cards, wishlist, dedicated landing page, Virtual Showroom, renders and AI animation.",
       foot:"Virtual Stand · Salone del Mobile.Milano 2027",
       fCompany:"Company", fName:"Full name", fEmail:"E-mail", fPhone:"Phone", opt:"(optional)",
