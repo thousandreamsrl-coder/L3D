@@ -211,9 +211,13 @@
   .steps li{counter-increment:s;display:grid;grid-template-columns:72px 1fr;gap:12px;padding:22px 0;border-top:1px solid var(--black)}
   .steps li::before{content:counter(s,decimal-leading-zero);font:400 46px/1 var(--serif);color:var(--red)}
   .steps strong{display:block;font:400 25px/1.25 var(--serif);color:var(--black);margin-bottom:4px}
+  #come .note{font-size:16px;line-height:1.5;color:var(--mute);max-width:900px;margin:4px 0 8px}
   .band{background:var(--red);color:#fff;padding:26px var(--pad);display:flex;gap:20px;align-items:center;position:relative;overflow:hidden}
   .band b{font:400 clamp(64px,14vw,120px)/0.9 var(--serif)}
   .band span{font-size:21px;font-weight:600;max-width:420px}
+  .band-t{display:grid;gap:6px;position:relative}
+  .band-t span{display:block}
+  .band-t small{font-size:16px;line-height:1.45;opacity:.9;max-width:460px}
 
   /* Price */
   .calc{background:#fff;border:2px solid var(--black);padding:22px;display:grid;gap:16px;position:relative}
@@ -403,8 +407,10 @@
         <li class="rv"><div><strong data-i18n="s2t"></strong><span data-i18n="s2"></span></div></li>
         <li class="rv"><div><strong data-i18n="s3t"></strong><span data-i18n="s3"></span></div></li>
         <li class="rv"><div><strong data-i18n="s4t"></strong><span data-i18n="s4"></span></div></li>
+        <li class="rv"><div><strong data-i18n="s5t"></strong><span data-i18n="s5"></span></div></li>
       </ol>
-      <div class="band on-red rv"><span class="mesh tr w" aria-hidden="true"></span><b>48h</b><span data-i18n="band"></span></div>
+      <p class="note rv" data-i18n="tagNote"></p>
+      <div class="band on-red rv"><span class="mesh tr w" aria-hidden="true"></span><b>48h</b><div class="band-t"><span data-i18n="band"></span><small data-i18n="band2"></small></div></div>
     </div>
   </section>
 
@@ -542,12 +548,14 @@
       galLead:"Oltre che sui tuoi canali digitali, il tuo Virtual Stand è pubblicato sulla pagina ufficiale Virtual Stand di salonemilano.it, con link diretto al virtual tour, accessibile a buyer e visitatori anche dopo la fiera.",
       galLink:"Vai alla pagina Virtual Stand del Salone",
       howLabel:"Come funziona",
-      howTitle:"Gestiamo tutto noi.",
-      s1t:"Ci scrivi", s1:"Ci indichi i m² dello stand e ricevi il preventivo.",
-      s2t:"Fissiamo l’appuntamento", s2:"Concordiamo data e ora. Pass, accessi e permessi fotografici li gestiamo noi.",
-      s3t:"Mappiamo lo stand", s3:"Lavoriamo a fiera chiusa, indicativamente tra le 19:30 e le 8:30, senza disturbare.",
-      s4t:"Il tour è online", s4:"Ti consegniamo il link e lo pubblichiamo nella galleria del Salone.",
-      band:"Consegna entro 48 ore dalla mappatura.",
+      howTitle:"Cinque fasi, il minimo impegno per l’espositore.",
+      s1t:"Richiesta", s1:"Indicaci i m² dello stand: ricevi preventivo e assistenza.",
+      s2t:"Conferma", s2:"Concordiamo data e ora. Gestiamo pass, accessi e permessi.",
+      s3t:"Mappatura 3D", s3:"Sopralluogo, esigenze e luci. Scansione autonoma a fiera chiusa.",
+      s4t:"Tag prodotto *", s4:"Condividi i contenuti secondo le nostre linee guida: prima, durante o dopo il Salone.",
+      s5t:"Consegna", s5:"Post-produzione, link, iframe, supporto all’integrazione e pubblicazione sul Salone.",
+      tagNote:"* Tag prodotto: coinvolgi i visitatori con contenuti multimediali. Offri un livello di interazione superiore permettendo al visitatore di consultare schede di approfondimento, immagini e video relativi a spazi e prodotti.",
+      band:"Consegna entro 48 ore dalla mappatura.", band2:"Acquisizione a fiera chiusa (indicativamente 19:30–8:30, da concordare).",
       priceLabel:"Prezzi",
       priceTitle:"Costi",
       priceLead:"Il prezzo dipende dalla superficie dello stand. Scrivi i metri quadri e vedi subito il totale.",
@@ -608,12 +616,14 @@
       galLead:"Besides your own digital channels, your Virtual Stand is published on the official Virtual Stand page of salonemilano.it, with a direct link to the virtual tour, open to buyers and visitors even after the fair.",
       galLink:"Go to the Salone Virtual Stand page",
       howLabel:"How it works",
-      howTitle:"We handle everything.",
-      s1t:"Get in touch", s1:"Tell us the size of your stand in m² and receive a quote.",
-      s2t:"We book the slot", s2:"We agree on date and time. We handle passes, access and photography permits.",
-      s3t:"We map the stand", s3:"We work while the fair is closed, roughly between 7:30 pm and 8:30 am, without getting in your way.",
-      s4t:"Your tour goes live", s4:"You receive the link and we publish it in the Salone gallery.",
-      band:"Delivered within 48 hours of the mapping.",
+      howTitle:"Five steps, minimal effort for the exhibitor.",
+      s1t:"Request", s1:"Tell us your stand size in m²: you get a quote and dedicated support.",
+      s2t:"Confirmation", s2:"We agree on date and time. We handle passes, access and permits.",
+      s3t:"3D mapping", s3:"Site visit, requirements and lighting. Independent scanning after closing hours.",
+      s4t:"Product tags *", s4:"Share your content following our guidelines: before, during or after the Salone.",
+      s5t:"Delivery", s5:"Post-production, link, iframe, integration support and publication on the Salone website.",
+      tagNote:"* Product tags: engage visitors with multimedia content. They add a deeper level of interaction, letting visitors open in-depth product cards, images and videos about spaces and products.",
+      band:"Delivery within 48 hours of mapping.", band2:"Capture after closing hours (approximately 7:30 pm – 8:30 am, to be agreed).",
       priceLabel:"Prices",
       priceTitle:"Pricing",
       priceLead:"The price depends on the size of your stand. Enter the square metres and see the total.",
