@@ -181,6 +181,10 @@
   .figure{margin:0;position:relative}
   .figure .frame{position:relative;border:1px solid var(--line);overflow:hidden}
   .figure .frame::after{content:"";position:absolute;right:-1px;top:-1px;width:56px;height:56px;border-top:4px solid var(--red);border-right:4px solid var(--red)}
+  .figure a.frame{display:block}
+  .figure .frame img{display:block;width:100%;height:auto}
+  .cose-text{display:grid;gap:32px}
+  .cose-fig{margin-top:40px}
   .figure figcaption{font-size:14px;color:var(--mute);margin-top:8px}
   .checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
   .checks li{display:flex;gap:14px;align-items:flex-start;font-size:20px}
@@ -289,7 +293,8 @@
     .hero-main .lead{margin-top:28px;font-size:20px;max-width:26em}
     .hero-main .btns{margin-top:40px}
     .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-    #cose .two{grid-template-columns:5fr 7fr;align-items:center}
+    .cose-text{grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+    .cose-fig{margin-top:56px}
     .nums{grid-template-columns:repeat(4,1fr)}
     .num,.num:nth-child(odd),.num:nth-child(even){padding:22px 20px;border-right:1px solid var(--line)}
     .num:first-child{padding-left:0}.num:last-child{border-right:0}
@@ -311,9 +316,9 @@
 <header class="top">
   <div class="bar">
     <div class="brands">
-      <img class="l3d" src="assets/living3d.svg" alt="Living3D" width="105" height="28">
+      <img class="l3d" src="assets/living3d-black.svg" alt="Living3D" width="105" height="28">
       <span class="sep" aria-hidden="true"></span>
-      <img class="sdm" src="assets/salone.png" alt="Salone del Mobile.Milano" width="170" height="16">
+      <img class="sdm" src="assets/salone-black.png" alt="Salone del Mobile.Milano" width="170" height="16">
     </div>
     <div class="top-r">
     <a class="top-pdf js-pdf" href="assets/Living3D_VirtualStand_2027_IT.pdf" download><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg><span data-i18n="topPdf"></span><small>PDF</small></a>
@@ -356,23 +361,23 @@
 
   <!-- Cos'è -->
   <section class="block" id="cose">
-    <div class="two">
-      <div class="stack rv">
+    <div class="cose-text rv">
+      <div class="stack">
         <p class="label" data-i18n="whatLabel"></p>
         <h2 data-i18n="whatTitle"></h2>
         <p class="lead" data-i18n="whatLead"></p>
-        <ul class="checks">
-          <li data-i18n="what1"></li>
-          <li data-i18n="what2"></li>
-          <li data-i18n="what3"></li>
-          <li data-i18n="what4"></li>
-        </ul>
       </div>
-      <figure class="figure rv">
-        <div class="frame"><img src="assets/tour.jpg" alt="" data-i18n-alt="tourAlt" width="1200" height="583" loading="lazy"></div>
-        <figcaption data-i18n="tourCaption"></figcaption>
-      </figure>
+      <ul class="checks">
+        <li data-i18n="what1"></li>
+        <li data-i18n="what2"></li>
+        <li data-i18n="what3"></li>
+        <li data-i18n="what4"></li>
+      </ul>
     </div>
+    <figure class="figure cose-fig rv">
+      <a class="frame" href="https://my.matterport.com/show/?m=M4j94LXUwfC" target="_blank" rel="noopener"><img src="assets/tour-calligaris.jpg" alt="" data-i18n-alt="tourAlt" width="1920" height="869" loading="lazy"></a>
+      <figcaption data-i18n="tourCaption"></figcaption>
+    </figure>
   </section>
 
   <!-- Partnership -->
@@ -492,7 +497,7 @@
         <small class="ferr ferr-privacy" data-i18n="ePrivacy"></small>
         <div class="btns">
           <button class="btn btn-white" type="submit" id="f-submit"><span data-i18n="fSend"></span><span class="arr" aria-hidden="true">→</span></button>
-          <a class="btn btn-ghost btn-pdf" id="pdf" href="assets/Living3D_VirtualStand_2027_IT.pdf" download><svg class="dl" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg><span data-i18n="ctaPdf"></span><small class="pdf-meta">PDF · 4 MB</small></a>
+          <a class="btn btn-ghost btn-pdf" id="pdf" href="assets/Living3D_VirtualStand_2027_IT.pdf" download><svg class="dl" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg><span data-i18n="ctaPdf"></span><small class="pdf-meta">PDF · 10 MB</small></a>
         </div>
         <p class="fstatus" id="f-status" role="status" aria-live="polite"></p>
       </form>
@@ -500,7 +505,7 @@
         <p class="qdone-k" data-i18n="doneK"></p>
         <h3 data-i18n="doneT"></h3>
         <p id="f-done-p"></p>
-        <a class="btn btn-ghost btn-pdf js-pdf" href="assets/Living3D_VirtualStand_2027_IT.pdf" download><svg class="dl" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg><span data-i18n="ctaPdf"></span><small class="pdf-meta">PDF · 4 MB</small></a>
+        <a class="btn btn-ghost btn-pdf js-pdf" href="assets/Living3D_VirtualStand_2027_IT.pdf" download><svg class="dl" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg><span data-i18n="ctaPdf"></span><small class="pdf-meta">PDF · 10 MB</small></a>
       </div>
       <p class="mail rv"><span data-i18n="orWrite"></span> <a href="mailto:info.virtualstand@living3d.it">info.virtualstand@living3d.it</a></p>
       <p class="faq rv"><a href="https://live.living3d.it/faq.html" target="_blank" rel="noopener"><span data-i18n="faq"></span> <span aria-hidden="true">↗</span></a></p>
@@ -511,7 +516,7 @@
 </main>
 
 <footer>
-  <img src="assets/living3d.svg" alt="Living3D" width="83" height="22">
+  <img src="assets/living3d-black.svg" alt="Living3D" width="83" height="22">
   <p>Living3D S.r.l. · Via Monte Rosa 19, 20149 Milano (MI) · <a href="https://www.living3d.it" target="_blank" rel="noopener">living3d.it</a> · <a href="https://live.living3d.it/faq.html" target="_blank" rel="noopener" data-i18n="faq"></a></p>
   <p data-i18n="foot"></p>
 </footer>
@@ -541,8 +546,8 @@
       what2:"Schede prodotto interattive con immagini, descrizioni e riferimenti di contatto.",
       what3:"Libera condivisione con i clienti e integrazione nei tuoi canali digitali.",
       what4:"12 mesi di hosting inclusi, con possibilità di rinnovo.",
-      tourAlt:"Stand Foscarini nel Virtual Stand, con la scheda di un prodotto aperta",
-      tourCaption:"Foscarini · Salone del Mobile 2025 · interfaccia reale del tour",
+      tourAlt:"Stand Calligaris nel Virtual Stand, con la scheda del tavolo Nogu aperta",
+      tourCaption:"Calligaris · Salone del Mobile 2025 · interfaccia reale del tour",
       partLabel:"La partnership",
       partTitle:"Dal 2023 Living3D è partner ufficiale del Salone del Mobile.Milano per il servizio Virtual Stand.",
       n1:"edizioni consecutive, dal 2023 al 2027", n2:"Virtual Stand realizzati, 2023–2026", n3:"espositori serviti, 2023–2026", n4b:"Pass", n4:"accessi e permessi fotografici in fiera, gestiti e inclusi",
@@ -609,8 +614,8 @@
       what2:"Interactive product cards with images, descriptions and contact details.",
       what3:"Share it freely with your clients and embed it in your digital channels.",
       what4:"12 months of hosting included, with the option to renew.",
-      tourAlt:"The Foscarini stand in the Virtual Stand, with a product card open",
-      tourCaption:"Foscarini · Salone del Mobile 2025 · actual tour interface",
+      tourAlt:"The Calligaris stand in the Virtual Stand, with the Nogu table card open",
+      tourCaption:"Calligaris · Salone del Mobile 2025 · actual tour interface",
       partLabel:"The partnership",
       partTitle:"Since 2023, Living3D has been the official partner of the Salone del Mobile.Milano for the Virtual Stand service.",
       n1:"consecutive editions, from 2023 to 2027", n2:"Virtual Stands created, 2023–2026", n3:"exhibitors served, 2023–2026", n4b:"Pass", n4:"fair access and photography permits, handled and included",
@@ -663,7 +668,7 @@
 
   var lang='it';
   try{
-    var q=new URLSearchParams(location.search).get('lang'), saved=null;
+    var q=new URLSearchParams(location.search).get('lang')||(/^\/en\/?$/.test(location.pathname)?'en':null), saved=null;
     try{saved=localStorage.getItem('l3d-lang')}catch(e){}
     lang=(q==='en'||q==='it')?q:(saved==='en'||saved==='it')?saved:((navigator.language||'it').toLowerCase().indexOf('it')===0?'it':'en');
   }catch(e){}

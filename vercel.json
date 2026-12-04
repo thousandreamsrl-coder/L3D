@@ -22,12 +22,36 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
+    },
+    {
+      "source": "/newsletter/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
       "source": "/monitor",
       "destination": "/api/monitor"
+    },
+    {
+      "source": "/en",
+      "destination": "/"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/en/",
+      "destination": "/en",
+      "permanent": true
     }
   ]
 }
