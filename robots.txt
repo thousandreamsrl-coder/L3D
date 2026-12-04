@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /monitor
+Disallow: /api/
+
+Sitemap: https://salone.living3d.it/sitemap.xml

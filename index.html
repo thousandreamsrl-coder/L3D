@@ -6,8 +6,19 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Virtual Stand · Salone del Mobile.Milano 2027 · Living3D</title>
-<meta name="description" content="Virtual Stand Living3D per il Salone del Mobile.Milano: il gemello digitale in 3D del tuo stand, pubblicato nella galleria ufficiale del Salone e condivisibile sui tuoi canali digitali.">
+<title>Virtual Stand | Salone del Mobile.Milano – Living3D</title>
+<meta name="description" content="Virtual Stand Living3D per il Salone del Mobile.Milano: mappiamo il tuo stand in 3D durante la fiera e lo pubblichiamo sulla pagina ufficiale del Salone, pronto da condividere sui tuoi canali digitali.">
+<link rel="canonical" href="https://salone.living3d.it/it">
+<link rel="alternate" hreflang="it" href="https://salone.living3d.it/it">
+<link rel="alternate" hreflang="en" href="https://salone.living3d.it/en">
+<link rel="alternate" hreflang="x-default" href="https://salone.living3d.it/it">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Virtual Stand | Salone del Mobile.Milano – Living3D">
+<meta property="og:description" content="Virtual Stand Living3D per il Salone del Mobile.Milano: mappiamo il tuo stand in 3D durante la fiera e lo pubblichiamo sulla pagina ufficiale del Salone, pronto da condividere sui tuoi canali digitali.">
+<meta property="og:url" content="https://salone.living3d.it/it">
+<meta property="og:image" content="https://salone.living3d.it/assets/hero.jpg">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -181,6 +192,12 @@
   .figure{margin:0;position:relative}
   .figure .frame{position:relative;border:1px solid var(--line);overflow:hidden}
   .figure .frame::after{content:"";position:absolute;right:-1px;top:-1px;width:56px;height:56px;border-top:4px solid var(--red);border-right:4px solid var(--red)}
+  .uses{display:grid;gap:0}
+  .use{padding:18px 0;display:grid;gap:8px}
+  .use strong{font:400 25px/1.25 var(--serif);color:var(--black)}
+  .use strong::before{content:"";display:block;width:36px;height:3px;background:var(--red);margin-bottom:16px}
+  .figure figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px}
+  .figure figcaption .link{white-space:nowrap;font-size:16px}
   .figure a.frame{display:block}
   .figure .frame img{display:block;width:100%;height:auto}
   .cose-text{display:grid;gap:32px}
@@ -268,6 +285,9 @@
   .sticky .btn{width:100%}
 
   @media (max-width:599px){
+    .cose-fig{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
+    .cose-fig .frame{border-left:0;border-right:0}
+    .cose-fig figcaption{padding:0 var(--pad)}
     .brands .sep,.brands img.sdm{display:none}
     .hero-brands{flex-wrap:nowrap;gap:14px}
     .hero-brands img.l3d{height:26px}.hero-brands .sep{height:26px}.hero-brands img.sdm{height:15px}
@@ -299,6 +319,10 @@
     .num,.num:nth-child(odd),.num:nth-child(even){padding:22px 20px;border-right:1px solid var(--line)}
     .num:first-child{padding-left:0}.num:last-child{border-right:0}
     .gal{grid-template-columns:repeat(4,1fr)}
+    .uses{grid-template-columns:repeat(4,1fr);border-top:0}
+    .use{padding:0 28px 0 0;border-bottom:0}
+    .use+.use{padding-left:28px;border-left:1px solid var(--line)}
+    .use strong{min-height:2.5em}
     .sticky{display:none}
     footer{padding-bottom:30px;grid-template-columns:auto 1fr auto;align-items:center}
   }
@@ -318,10 +342,10 @@
     <div class="brands">
       <img class="l3d" src="assets/living3d.svg" alt="Living3D" width="105" height="28">
       <span class="sep" aria-hidden="true"></span>
-      <img class="sdm" src="assets/salone.png" alt="Salone del Mobile.Milano" width="170" height="16">
+      <img class="sdm" src="assets/salone-logo.png" alt="Salone del Mobile.Milano" width="170" height="16">
     </div>
     <div class="top-r">
-    <a class="top-pdf js-pdf" href="assets/Living3D_VirtualStand_2027_IT.pdf" download><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg><span data-i18n="topPdf"></span><small>PDF</small></a>
+    <a class="top-pdf js-pdf" href="assets/Living3D_VirtualStand_2027_IT.pdf" download><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg><span data-i18n="topPdf">Presentazione</span><small>PDF</small></a>
     <div class="lang" role="group" aria-label="Lingua / Language">
       <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
       <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
@@ -334,28 +358,29 @@
   <!-- Hero -->
   <div class="hero">
     <div class="hero-media">
-      <img src="assets/hero.jpg" alt="" data-i18n-alt="heroAlt" width="1500" height="1000">
+      <img src="assets/hero.jpg" alt="Uno stand del Salone del Mobile che diventa il suo modello 3D" data-i18n-alt="heroAlt" width="1500" height="1000">
       <span class="scan" aria-hidden="true"></span>
       <div id="pins"></div>
-      <div class="card" id="card" role="status" aria-live="polite"><div class="card-row"><i class="ico" id="card-i" aria-hidden="true"></i><div><small data-i18n="cardLabel"></small><strong id="card-t"></strong></div></div><span id="card-d"></span><div class="dots" aria-hidden="true"><b></b><b></b><b></b></div></div>
-      <span class="chip-tour"><i aria-hidden="true"></i><span data-i18n="chip"></span></span>
+      <div class="card" id="card" role="status" aria-live="polite"><div class="card-row"><i class="ico" id="card-i" aria-hidden="true"></i><div><small data-i18n="cardLabel">Tag prodotto</small><strong id="card-t"></strong></div></div><span id="card-d"></span><div class="dots" aria-hidden="true"><b></b><b></b><b></b></div></div>
+      <span class="chip-tour"><i aria-hidden="true"></i><span data-i18n="chip">Tour 3D · tocca i punti</span></span>
     </div>
     <div class="hero-copy on-red">
       <div class="hero-brands">
         <img class="l3d" src="assets/living3d.svg" alt="Living3D" width="120" height="32">
         <span class="sep" aria-hidden="true"></span>
-        <img class="sdm" src="assets/salone.png" alt="Salone del Mobile.Milano" width="190" height="18">
+        <img class="sdm" src="assets/salone-logo.png" alt="Salone del Mobile.Milano" width="190" height="18">
       </div>
       <div class="hero-main">
-        <p class="partner-badge"><span data-i18n="heroLabel"></span></p>
-        <h1 data-i18n="heroTitle" style="white-space:pre-line"></h1>
-        <p class="lead" data-i18n="heroLead"></p>
+        <p class="partner-badge"><span data-i18n="heroLabel">Partner ufficiale del Salone dal 2023</span></p>
+        <h1 data-i18n="heroTitle" style="white-space:pre-line">Virtual Stand
+Il tuo stand vive tutto l’anno.</h1>
+        <p class="lead" data-i18n="heroLead">Mappiamo il tuo stand in 3D durante la fiera e lo trasformiamo in uno strumento digitale per presentare e promuovere le tue collezioni anche dopo il Salone.</p>
         <div class="btns">
-          <a class="btn btn-white js-form" href="#richiesta"><span data-i18n="ctaQuote"></span><span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#prezzi" data-i18n="ctaPrice"></a>
+          <a class="btn btn-white js-form" href="#richiesta"><span data-i18n="ctaQuote">Richiedi un preventivo</span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#prezzi" data-i18n="ctaPrice">Costi</a>
         </div>
       </div>
-      <p class="date hero-date" data-i18n="heroDate"></p>
+      <p class="date hero-date" data-i18n="heroDate">13–18 aprile 2027 · Fiera Milano, Rho</p>
     </div>
   </div>
 
@@ -363,20 +388,20 @@
   <section class="block" id="cose">
     <div class="cose-text rv">
       <div class="stack">
-        <p class="label" data-i18n="whatLabel"></p>
-        <h2 data-i18n="whatTitle"></h2>
-        <p class="lead" data-i18n="whatLead"></p>
+        <p class="label" data-i18n="whatLabel">Che cos’è il Virtual Stand</p>
+        <h2 data-i18n="whatTitle">Il tuo stand da esplorare online.</h2>
+        <p class="lead" data-i18n="whatLead">Una riproduzione digitale e interattiva del tuo stand, accessibile da PC, tablet e smartphone. Chi non ha partecipato alla fiera può scoprirlo, mentre chi l’ha visitato può tornarci e approfondire le collezioni.</p>
       </div>
       <ul class="checks">
-        <li data-i18n="what1"></li>
-        <li data-i18n="what2"></li>
-        <li data-i18n="what3"></li>
-        <li data-i18n="what4"></li>
+        <li data-i18n="what1">Accesso tramite link o QR code, senza app.</li>
+        <li data-i18n="what2">Navigazione autonoma all’interno dello stand in 3D.</li>
+        <li data-i18n="what3">Schede prodotto interattive con immagini, descrizioni e contatti.</li>
+        <li data-i18n="what4">Condivisione e integrazione nei tuoi canali digitali.</li>
       </ul>
     </div>
     <figure class="figure cose-fig rv">
-      <a class="frame" href="https://my.matterport.com/show/?m=M4j94LXUwfC" target="_blank" rel="noopener"><img src="assets/tour-calligaris.jpg" alt="" data-i18n-alt="tourAlt" width="1920" height="869" loading="lazy"></a>
-      <figcaption data-i18n="tourCaption"></figcaption>
+      <a class="frame" href="https://my.matterport.com/show/?m=KUeWZbo6ALY" target="_blank" rel="noopener"><img src="assets/tour-calligaris.jpg" alt="Stand Calligaris nel Virtual Stand, con la scheda del tavolo Nogu aperta" data-i18n-alt="tourAlt" width="1920" height="869" loading="lazy"></a>
+      <figcaption><span data-i18n="tourCaption">Calligaris · Salone del Mobile 2026 · interfaccia reale del tour</span> <a class="link" href="https://my.matterport.com/show/?m=KUeWZbo6ALY" target="_blank" rel="noopener"><span data-i18n="tourLink">Esplora il Virtual Stand</span> ↗</a></figcaption>
     </figure>
   </section>
 
@@ -384,39 +409,69 @@
   <section class="block grey" id="salone">
     <span class="mesh tr" aria-hidden="true"></span>
     <div class="stack">
-      <p class="label rv" data-i18n="partLabel"></p>
-      <h2 class="rv" data-i18n="partTitle" style="max-width:980px"></h2>
+      <p class="label rv" data-i18n="partLabel">La partnership</p>
+      <h2 class="rv" data-i18n="partTitle" style="max-width:980px">Dal 2023 Living3D è partner ufficiale del Salone del Mobile.Milano per il servizio Virtual Stand.</h2>
       <div class="nums rv">
-        <div class="num"><b data-count="5">5</b><span data-i18n="n1"></span></div>
-        <div class="num"><b data-count="170">170</b><span data-i18n="n2"></span></div>
-        <div class="num"><b data-count="109">109</b><span data-i18n="n3"></span></div>
-        <div class="num"><b data-i18n="n4b"></b><span data-i18n="n4"></span></div>
+        <div class="num"><b data-count="5">5</b><span data-i18n="n1">edizioni consecutive, dal 2023 al 2027</span></div>
+        <div class="num"><b data-count="170">170</b><span data-i18n="n2">Virtual Stand realizzati, 2023–2026</span></div>
+        <div class="num"><b data-count="109">109</b><span data-i18n="n3">espositori serviti, 2023–2026</span></div>
+        <div class="num"><b data-i18n="n4b">Pass</b><span data-i18n="n4">accessi e permessi fotografici in fiera, gestiti e inclusi</span></div>
       </div>
-      <p class="lead rv" data-i18n="galLead" style="max-width:none"></p>
+      <p class="lead rv" data-i18n="galLead" style="max-width:none">Il Virtual Stand è uno strumento di comunicazione per i tuoi canali digitali. La pagina dedicata di salonemilano.it offre ulteriore visibilità presso buyer e visitatori, anche dopo la fiera.</p>
       <div class="gal rv">
         <a href="https://www.salonemilano.it/it/virtual-stand" class="js-salone" target="_blank" rel="noopener"><div class="ph"><img src="assets/gal-calligaris.jpg" alt="" loading="lazy" width="280" height="157"></div><div class="t"><strong>Calligaris</strong><small>Pad. 18 · A11 A15 B12 B18</small></div></a>
         <a href="https://www.salonemilano.it/it/virtual-stand" class="js-salone" target="_blank" rel="noopener"><div class="ph"><img src="assets/gal-lago.jpg" alt="" loading="lazy" width="280" height="157"></div><div class="t"><strong>Lago</strong><small>Pad. 24 · D06 D08</small></div></a>
         <a href="https://www.salonemilano.it/it/virtual-stand" class="js-salone" target="_blank" rel="noopener"><div class="ph"><img src="assets/gal-la-cornue.jpg" alt="" loading="lazy" width="280" height="157"></div><div class="t"><strong>La Cornue</strong><small>Pad. 04 · D19</small></div></a>
         <a href="https://www.salonemilano.it/it/virtual-stand" class="js-salone" target="_blank" rel="noopener"><div class="ph"><img src="assets/gal-art-nova.jpg" alt="" loading="lazy" width="280" height="157"></div><div class="t"><strong>Art Nova</strong><small>Pad. 14 · D35</small></div></a>
       </div>
-      <p class="rv"><a class="link js-salone" href="https://www.salonemilano.it/it/virtual-stand" target="_blank" rel="noopener"><span data-i18n="galLink"></span> ↗</a></p>
+      <p class="rv"><a class="link js-salone" href="https://www.salonemilano.it/it/virtual-stand" target="_blank" rel="noopener"><span data-i18n="galLink">Vai alla pagina Virtual Stand del Salone</span> ↗</a></p>
+    </div>
+  </section>
+
+  <!-- Chi l'ha scelto -->
+  <section class="block" id="brand">
+    <div class="stack">
+      <p class="label rv" data-i18n="brandLabel">Chi ci ha scelto</p>
+      <h2 class="rv" data-i18n="brandTitle">Scelto dai brand del design.</h2>
+      <div class="marquee" aria-label="Brand">
+        <div class="track">
+          <div><img src="assets/logo-lago.png" alt="Lago"></div><div><img src="assets/logo-calligaris.png" alt="Calligaris"></div><div><img src="assets/logo-gervasoni.png" alt="Gervasoni"></div><div><img src="assets/logo-bora.png" alt="Bora"></div><div><img src="assets/logo-pedrali.png" alt="Pedrali"></div><div><img src="assets/logo-gessi.png" alt="Gessi"></div><div><img src="assets/logo-bontempi.png" alt="Bontempi Casa"></div><div><img src="assets/logo-snaidero.png" alt="Snaidero"></div><div><img src="assets/logo-sicis.png" alt="Sicis"></div><div><img src="assets/logo-fantoni.png" alt="Fantoni"></div><div><img src="assets/logo-del-tongo.png" alt="Del Tongo"></div><div><img src="assets/logo-nomon.png" alt="Nomon"></div><div><img src="assets/logo-saba.png" alt="Saba"></div><div><img src="assets/logo-talenti.png" alt="Talenti"></div><div><img src="assets/logo-dnd.png" alt="DnD"></div><div><img src="assets/logo-target-point.png" alt="Target Point"></div>
+          <div class="dup" aria-hidden="true"><img src="assets/logo-lago.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-calligaris.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-gervasoni.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-bora.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-pedrali.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-gessi.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-bontempi.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-snaidero.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-sicis.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-fantoni.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-del-tongo.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-nomon.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-saba.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-talenti.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-dnd.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-target-point.png" alt=""></div>
+        </div>
+      </div>
+      <p class="more rv" data-i18n="brandMore">E molti altri, dal 2023 a oggi.</p>
+    </div>
+  </section>
+
+  <!-- Vantaggi e utilizzi -->
+  <section class="block grey" id="vantaggi">
+    <span class="mesh tr" aria-hidden="true"></span>
+    <div class="stack">
+      <p class="label rv" data-i18n="useLabel">Vantaggi e utilizzi</p>
+      <h2 class="rv" data-i18n="useTitle">Valorizza il tuo investimento in fiera.</h2>
+      <div class="uses">
+        <div class="use rv"><strong data-i18n="u1t">Follow-up commerciale</strong><span data-i18n="u1">Condividi stand e collezioni con i buyer e i clienti incontrati in fiera.</span></div>
+        <div class="use rv"><strong data-i18n="u2t">Sito web</strong><span data-i18n="u2">Integra il Virtual Stand nelle pagine dedicate alle tue collezioni.</span></div>
+        <div class="use rv"><strong data-i18n="u3t">Export e rete vendita</strong><span data-i18n="u3">Presenta le collezioni a clienti e distributori, anche a distanza.</span></div>
+        <div class="use rv"><strong data-i18n="u4t">Marketing e comunicazione</strong><span data-i18n="u4">Utilizzalo nelle newsletter, sui social e nelle attività di comunicazione.</span></div>
+      </div>
     </div>
   </section>
 
   <!-- Come funziona -->
   <section class="block" id="come">
     <div class="stack">
-      <p class="label rv" data-i18n="howLabel"></p>
-      <h2 class="rv" data-i18n="howTitle"></h2>
+      <p class="label rv" data-i18n="howLabel">Come funziona</p>
+      <h2 class="rv" data-i18n="howTitle">Cinque fasi, il minimo impegno per l’Espositore.</h2>
       <ol class="steps">
-        <li class="rv"><div><strong data-i18n="s1t"></strong><span data-i18n="s1"></span></div></li>
-        <li class="rv"><div><strong data-i18n="s2t"></strong><span data-i18n="s2"></span></div></li>
-        <li class="rv"><div><strong data-i18n="s3t"></strong><span data-i18n="s3"></span></div></li>
-        <li class="rv"><div><strong data-i18n="s4t"></strong><span data-i18n="s4"></span></div></li>
-        <li class="rv"><div><strong data-i18n="s5t"></strong><span data-i18n="s5"></span></div></li>
+        <li class="rv"><div><strong data-i18n="s1t">Richiesta</strong><span data-i18n="s1">Indicaci i m² dello stand: ricevi preventivo e assistenza.</span></div></li>
+        <li class="rv"><div><strong data-i18n="s2t">Conferma</strong><span data-i18n="s2">Concordiamo data e ora. Gestiamo pass, accessi e permessi.</span></div></li>
+        <li class="rv"><div><strong data-i18n="s3t">Mappatura 3D</strong><span data-i18n="s3">Sopralluogo, esigenze e luci. Scansione autonoma a fiera chiusa.</span></div></li>
+        <li class="rv"><div><strong data-i18n="s4t">Tag prodotto *</strong><span data-i18n="s4">Condividi i contenuti secondo le nostre linee guida: prima, durante o dopo il Salone.</span></div></li>
+        <li class="rv"><div><strong data-i18n="s5t">Consegna</strong><span data-i18n="s5">Post-produzione, link, iframe, supporto all’integrazione e pubblicazione sul Salone.</span></div></li>
       </ol>
-      <p class="note rv" data-i18n="tagNote"></p>
-      <div class="band on-red rv"><span class="mesh tr w" aria-hidden="true"></span><b>48h</b><div class="band-t"><span data-i18n="band"></span><small data-i18n="band2"></small></div></div>
+      <p class="note rv" data-i18n="tagNote">* Tag prodotto: coinvolgi i visitatori con contenuti multimediali. Offri un livello di interazione superiore permettendo al visitatore di consultare schede di approfondimento, immagini e video relativi a spazi e prodotti.</p>
+      <div class="band on-red rv"><span class="mesh tr w" aria-hidden="true"></span><b>48h</b><div class="band-t"><span data-i18n="band">Consegna entro 48 ore dalla mappatura.</span><small data-i18n="band2">Acquisizione a fiera chiusa (indicativamente 19:30–8:30, da concordare).</small></div></div>
     </div>
   </section>
 
@@ -425,18 +480,18 @@
     <span class="mesh bl" aria-hidden="true"></span>
     <div class="two">
       <div class="stack rv">
-        <p class="label" data-i18n="priceLabel"></p>
-        <h2 data-i18n="priceTitle"></h2>
-        <p class="lead" data-i18n="priceLead"></p>
+        <p class="label" data-i18n="priceLabel">Prezzi</p>
+        <h2 data-i18n="priceTitle">Costi</h2>
+        <p class="lead" data-i18n="priceLead">Il prezzo dipende dalla superficie dello stand. Scrivi i metri quadri e vedi subito il totale.</p>
         <ul class="checks">
-          <li data-i18n="inc1"></li>
-          <li data-i18n="inc2"></li>
-          <li data-i18n="inc3"></li>
-          <li data-i18n="inc4"></li>
+          <li data-i18n="inc1">10 Tag prodotto</li>
+          <li data-i18n="inc2">12 mesi di hosting inclusi, con possibilità di rinnovo</li>
+          <li data-i18n="inc3">Pubblicazione nella galleria del Salone</li>
+          <li data-i18n="inc4">Accessi e permesso fotografico Fiera Milano</li>
         </ul>
       </div>
       <div class="calc rv">
-        <label for="mq" data-i18n="calcLabel"></label>
+        <label for="mq" data-i18n="calcLabel">Quanti metri quadri è il tuo stand?</label>
         <div class="field">
           <input id="mq" type="number" inputmode="numeric" min="1" max="2000" step="1" value="100" aria-describedby="calc-out">
           <span class="unit">m²</span>
@@ -447,32 +502,17 @@
           <button type="button" class="chip" data-mq="400" aria-pressed="false">400 m²</button>
         </div>
         <div class="result" id="calc-out" aria-live="polite">
-          <div class="eb" data-i18n="eb"></div>
+          <div class="eb" data-i18n="eb">Prezzo Early Booking</div>
           <div class="price" id="p-eb">580 €</div>
           <div class="ord" id="p-ord"></div>
-          <div class="vat" data-i18n="vat"></div>
+          <div class="vat" data-i18n="vat">IVA esclusa</div>
         </div>
         <div class="notes">
-          <p data-i18n="note1"></p>
-          <p data-i18n="note2"></p>
+          <p data-i18n="note1">Tag prodotto in più: 15 € l’uno. Rinnovo dopo 12 mesi: 60 € l’anno.</p>
+          <p data-i18n="note2">Early Booking: adesioni entro il 16 febbraio 2027.</p>
         </div>
-        <a class="btn btn-red js-form" href="#richiesta"><span data-i18n="ctaQuoteM"></span><span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-red js-form" href="#richiesta"><span data-i18n="ctaQuoteM">Richiedi il preventivo</span><span class="arr" aria-hidden="true">→</span></a>
       </div>
-    </div>
-  </section>
-
-  <!-- Chi l'ha scelto -->
-  <section class="block" id="brand">
-    <div class="stack">
-      <p class="label rv" data-i18n="brandLabel"></p>
-      <h2 class="rv" data-i18n="brandTitle"></h2>
-      <div class="marquee" aria-label="Brand">
-        <div class="track">
-          <div><img src="assets/logo-lago.png" alt="Lago"></div><div><img src="assets/logo-calligaris.png" alt="Calligaris"></div><div><img src="assets/logo-gervasoni.png" alt="Gervasoni"></div><div><img src="assets/logo-bora.png" alt="Bora"></div><div><img src="assets/logo-pedrali.png" alt="Pedrali"></div><div><img src="assets/logo-gessi.png" alt="Gessi"></div><div><img src="assets/logo-bontempi.png" alt="Bontempi Casa"></div><div><img src="assets/logo-snaidero.png" alt="Snaidero"></div><div><img src="assets/logo-sicis.png" alt="Sicis"></div><div><img src="assets/logo-fantoni.png" alt="Fantoni"></div><div><img src="assets/logo-del-tongo.png" alt="Del Tongo"></div><div><img src="assets/logo-nomon.png" alt="Nomon"></div><div><img src="assets/logo-saba.png" alt="Saba"></div><div><img src="assets/logo-talenti.png" alt="Talenti"></div><div><img src="assets/logo-dnd.png" alt="DnD"></div><div><img src="assets/logo-target-point.png" alt="Target Point"></div>
-          <div class="dup" aria-hidden="true"><img src="assets/logo-lago.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-calligaris.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-gervasoni.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-bora.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-pedrali.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-gessi.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-bontempi.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-snaidero.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-sicis.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-fantoni.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-del-tongo.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-nomon.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-saba.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-talenti.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-dnd.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-target-point.png" alt=""></div>
-        </div>
-      </div>
-      <p class="more rv" data-i18n="brandMore"></p>
     </div>
   </section>
 
@@ -480,36 +520,36 @@
   <section class="block contact" id="contatti">
     <span class="mesh tr w" aria-hidden="true"></span>
     <div class="stack">
-      <p class="label rv" data-i18n="contactLabel"></p>
-      <h2 class="rv" data-i18n="contactTitle"></h2>
-      <p class="lead rv" data-i18n="contactLead"></p>
+      <p class="label rv" data-i18n="contactLabel">Contatti</p>
+      <h2 class="rv" data-i18n="contactTitle">Richiedi il tuo preventivo.</h2>
+      <p class="lead rv" data-i18n="contactLead">Lasciaci i dati del tuo stand: ti rispondiamo con il preventivo e tutte le informazioni per procedere.</p>
       <form class="qform rv" id="richiesta" novalidate>
         <div class="qgrid">
-          <div class="f"><label for="f-company" data-i18n="fCompany"></label><input id="f-company" name="company" autocomplete="organization" maxlength="120" required><small class="ferr" data-i18n="eReq"></small></div>
-          <div class="f"><label for="f-name" data-i18n="fName"></label><input id="f-name" name="name" autocomplete="name" maxlength="120" required><small class="ferr" data-i18n="eReq"></small></div>
-          <div class="f"><label for="f-email" data-i18n="fEmail"></label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required><small class="ferr" data-i18n="eEmail"></small></div>
-          <div class="f"><label for="f-phone"><span data-i18n="fPhone"></span> <em data-i18n="opt"></em></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40"></div>
-          <div class="f"><label for="f-mq" data-i18n="fMq"></label><div class="fmq"><input id="f-mq" name="mq" type="number" inputmode="numeric" min="1" max="100000" required><span>m²</span></div><small class="ferr" data-i18n="eMq"></small></div>
-          <div class="f"><label for="f-stand"><span data-i18n="fStand"></span> <em data-i18n="opt"></em></label><input id="f-stand" name="stand" maxlength="80" data-i18n-ph="phStand"></div>
+          <div class="f"><label for="f-company" data-i18n="fCompany">Azienda</label><input id="f-company" name="company" autocomplete="organization" maxlength="120" required><small class="ferr" data-i18n="eReq">Campo obbligatorio</small></div>
+          <div class="f"><label for="f-name" data-i18n="fName">Nome e cognome</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required><small class="ferr" data-i18n="eReq">Campo obbligatorio</small></div>
+          <div class="f"><label for="f-email" data-i18n="fEmail">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required><small class="ferr" data-i18n="eEmail">Inserisci un indirizzo e-mail valido</small></div>
+          <div class="f"><label for="f-phone"><span data-i18n="fPhone">Telefono</span> <em data-i18n="opt">(facoltativo)</em></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40"></div>
+          <div class="f"><label for="f-mq" data-i18n="fMq">Superficie dello stand</label><div class="fmq"><input id="f-mq" name="mq" type="number" inputmode="numeric" min="1" max="100000" required><span>m²</span></div><small class="ferr" data-i18n="eMq">Indica i metri quadri dello stand</small></div>
+          <div class="f"><label for="f-stand"><span data-i18n="fStand">Padiglione e stand</span> <em data-i18n="opt">(facoltativo)</em></label><input id="f-stand" name="stand" maxlength="80" placeholder="es. Pad. 18 · Stand D18" data-i18n-ph="phStand"></div>
         </div>
         <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
-        <label class="fcheck" for="f-privacy"><input id="f-privacy" name="privacy" type="checkbox" required><span><span data-i18n="fPrivacy"></span><a href="https://www.iubenda.com/privacy-policy/78453770" target="_blank" rel="noopener" data-i18n="fPrivacyLink"></a>.</span></label>
-        <small class="ferr ferr-privacy" data-i18n="ePrivacy"></small>
+        <label class="fcheck" for="f-privacy"><input id="f-privacy" name="privacy" type="checkbox" required><span><span data-i18n="fPrivacy">Acconsento al trattamento dei dati per ricevere il preventivo, come descritto nell’</span><a href="https://www.iubenda.com/privacy-policy/78453770" target="_blank" rel="noopener" data-i18n="fPrivacyLink">informativa privacy</a>.</span></label>
+        <small class="ferr ferr-privacy" data-i18n="ePrivacy">Serve il consenso per inviare la richiesta</small>
         <div class="btns">
-          <button class="btn btn-white" type="submit" id="f-submit"><span data-i18n="fSend"></span><span class="arr" aria-hidden="true">→</span></button>
-          <a class="btn btn-ghost btn-pdf" id="pdf" href="assets/Living3D_VirtualStand_2027_IT.pdf" download><svg class="dl" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg><span data-i18n="ctaPdf"></span><small class="pdf-meta">PDF · 10 MB</small></a>
+          <button class="btn btn-white" type="submit" id="f-submit"><span data-i18n="fSend">Invia la richiesta</span><span class="arr" aria-hidden="true">→</span></button>
+          <a class="btn btn-ghost btn-pdf" id="pdf" href="assets/Living3D_VirtualStand_2027_IT.pdf" download><svg class="dl" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg><span data-i18n="ctaPdf">Scarica la presentazione</span><small class="pdf-meta">PDF · 10 MB</small></a>
         </div>
         <p class="fstatus" id="f-status" role="status" aria-live="polite"></p>
       </form>
       <div class="qdone" id="f-done" tabindex="-1" hidden>
-        <p class="qdone-k" data-i18n="doneK"></p>
-        <h3 data-i18n="doneT"></h3>
+        <p class="qdone-k" data-i18n="doneK">Richiesta inviata</p>
+        <h3 data-i18n="doneT">Grazie, abbiamo ricevuto la tua richiesta.</h3>
         <p id="f-done-p"></p>
-        <a class="btn btn-ghost btn-pdf js-pdf" href="assets/Living3D_VirtualStand_2027_IT.pdf" download><svg class="dl" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg><span data-i18n="ctaPdf"></span><small class="pdf-meta">PDF · 10 MB</small></a>
+        <a class="btn btn-ghost btn-pdf js-pdf" href="assets/Living3D_VirtualStand_2027_IT.pdf" download><svg class="dl" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg><span data-i18n="ctaPdf">Scarica la presentazione</span><small class="pdf-meta">PDF · 10 MB</small></a>
       </div>
-      <p class="mail rv"><span data-i18n="orWrite"></span> <a href="mailto:info.virtualstand@living3d.it">info.virtualstand@living3d.it</a></p>
-      <p class="faq rv"><a href="https://live.living3d.it/faq.html" target="_blank" rel="noopener"><span data-i18n="faq"></span> <span aria-hidden="true">↗</span></a></p>
-      <p class="small rv" data-i18n="also"></p>
+      <p class="mail rv"><span data-i18n="orWrite">Oppure scrivici a</span> <a href="mailto:info.virtualstand@living3d.it">info.virtualstand@living3d.it</a></p>
+      <p class="faq rv"><a href="https://live.living3d.it/faq.html" target="_blank" rel="noopener"><span data-i18n="faq">FAQ del servizio</span> <span aria-hidden="true">↗</span></a></p>
+      <p class="small rv" data-i18n="also">Su richiesta: schede prodotto avanzate, wishlist, landing page dedicata, Virtual Showroom, render e AI animation.</p>
     </div>
     <img class="mark" src="assets/l3d-mark-white.svg" alt="" aria-hidden="true" width="239" height="273">
   </section>
@@ -517,13 +557,13 @@
 
 <footer>
   <img src="assets/living3d.svg" alt="Living3D" width="83" height="22">
-  <p>Living3D S.r.l. · Via Monte Rosa 19, 20149 Milano (MI) · <a href="https://www.living3d.it" target="_blank" rel="noopener">living3d.it</a> · <a href="https://live.living3d.it/faq.html" target="_blank" rel="noopener" data-i18n="faq"></a></p>
-  <p data-i18n="foot"></p>
+  <p>Living3D S.r.l. · Via Monte Rosa 19, 20149 Milano (MI) · <a href="https://www.living3d.it" target="_blank" rel="noopener">living3d.it</a> · <a href="https://live.living3d.it/faq.html" target="_blank" rel="noopener" data-i18n="faq">FAQ del servizio</a></p>
+  <p data-i18n="foot">Virtual Stand · Salone del Mobile.Milano 2027</p>
 </footer>
 
 </div>
 
-<div class="sticky" id="sticky"><a class="btn btn-red js-form" href="#richiesta"><span data-i18n="ctaQuote"></span><span class="arr" aria-hidden="true">→</span></a></div>
+<div class="sticky" id="sticky"><a class="btn btn-red js-form" href="#richiesta"><span data-i18n="ctaQuote">Richiedi un preventivo</span><span class="arr" aria-hidden="true">→</span></a></div>
 
 <script>
 (function(){
@@ -533,28 +573,28 @@
       chip:"Tour 3D · tocca i punti",
       cardLabel:"Tag prodotto",
       pins:[["Scheda di approfondimento","Materiali, finiture e misure del prodotto, senza uscire dal tour."],["Galleria immagini","Dettagli e ambientazioni di spazi e prodotti."],["Video","Prodotti e ambienti mostrati in movimento."]],
-      pinAria:"Apri il tag: ",
+      pinAria:"Apri il Tag: ",
       heroLabel:"Partner ufficiale del Salone dal 2023",
-      heroTitle:"Virtual Stand\nIl tuo stand, con noi, vive tutto l’anno.",
-      heroLead:"Creiamo un gemello digitale in 3D del tuo stand durante la fiera. Il Virtual Stand viene pubblicato nella galleria ufficiale del Salone e rimane a tua disposizione per essere integrato e condiviso sui tuoi canali digitali.",
+      heroTitle:"Virtual Stand\nIl tuo stand vive tutto l’anno.",
+      heroLead:"Mappiamo il tuo stand in 3D durante la fiera e lo trasformiamo in uno strumento digitale per presentare e promuovere le tue collezioni anche dopo il Salone.",
       heroDate:"13–18 aprile 2027 · Fiera Milano, Rho",
       ctaQuote:"Richiedi un preventivo", ctaQuoteM:"Richiedi il preventivo", ctaPrice:"Costi",
       whatLabel:"Che cos’è il Virtual Stand",
-      whatTitle:"Il tuo stand, visitabile online.",
-      whatLead:"Una riproduzione digitale e interattiva del tuo stand, accessibile da qualsiasi dispositivo. Chi non ha partecipato alla fiera può scoprirlo, chi l’ha visitato può tornarci e approfondire le collezioni.",
-      what1:"Accesso immediato tramite link o QR code, senza necessità di app.",
-      what2:"Schede prodotto interattive con immagini, descrizioni e riferimenti di contatto.",
-      what3:"Libera condivisione con i clienti e integrazione nei tuoi canali digitali.",
-      what4:"12 mesi di hosting inclusi, con possibilità di rinnovo.",
+      whatTitle:"Il tuo stand da esplorare online.",
+      whatLead:"Una riproduzione digitale e interattiva del tuo stand, accessibile da PC, tablet e smartphone. Chi non ha partecipato alla fiera può scoprirlo, mentre chi l’ha visitato può tornarci e approfondire le collezioni.",
+      what1:"Accesso tramite link o QR code, senza app.",
+      what2:"Navigazione autonoma all’interno dello stand in 3D.",
+      what3:"Schede prodotto interattive con immagini, descrizioni e contatti.",
+      what4:"Condivisione e integrazione nei tuoi canali digitali.",
       tourAlt:"Stand Calligaris nel Virtual Stand, con la scheda del tavolo Nogu aperta",
-      tourCaption:"Calligaris · Salone del Mobile 2025 · interfaccia reale del tour",
+      tourCaption:"Calligaris · Salone del Mobile 2026 · interfaccia reale del tour", tourLink:"Esplora il Virtual Stand",
       partLabel:"La partnership",
       partTitle:"Dal 2023 Living3D è partner ufficiale del Salone del Mobile.Milano per il servizio Virtual Stand.",
       n1:"edizioni consecutive, dal 2023 al 2027", n2:"Virtual Stand realizzati, 2023–2026", n3:"espositori serviti, 2023–2026", n4b:"Pass", n4:"accessi e permessi fotografici in fiera, gestiti e inclusi",
-      galLead:"Oltre che sui tuoi canali digitali, il tuo Virtual Stand è pubblicato sulla pagina ufficiale Virtual Stand di salonemilano.it, con link diretto al virtual tour, accessibile a buyer e visitatori anche dopo la fiera.",
+      galLead:"Il Virtual Stand è uno strumento di comunicazione per i tuoi canali digitali. La pagina dedicata di salonemilano.it offre ulteriore visibilità presso buyer e visitatori, anche dopo la fiera.",
       galLink:"Vai alla pagina Virtual Stand del Salone",
       howLabel:"Come funziona",
-      howTitle:"Cinque fasi, il minimo impegno per l’espositore.",
+      howTitle:"Cinque fasi, il minimo impegno per l’Espositore.",
       s1t:"Richiesta", s1:"Indicaci i m² dello stand: ricevi preventivo e assistenza.",
       s2t:"Conferma", s2:"Concordiamo data e ora. Gestiamo pass, accessi e permessi.",
       s3t:"Mappatura 3D", s3:"Sopralluogo, esigenze e luci. Scansione autonoma a fiera chiusa.",
@@ -571,7 +611,12 @@
       over:"Oltre 400 m² facciamo un preventivo su misura.",
       note1:"Tag prodotto in più: 15 € l’uno. Rinnovo dopo 12 mesi: 60 € l’anno.",
       note2:"Early Booking: adesioni entro il 16 febbraio 2027.",
-      brandLabel:"Chi l’ha scelto",
+      brandLabel:"Chi ci ha scelto",
+      useLabel:"Vantaggi e utilizzi", useTitle:"Valorizza il tuo investimento in fiera.",
+      u1t:"Follow-up commerciale", u1:"Condividi stand e collezioni con i buyer e i clienti incontrati in fiera.",
+      u2t:"Sito web", u2:"Integra il Virtual Stand nelle pagine dedicate alle tue collezioni.",
+      u3t:"Export e rete vendita", u3:"Presenta le collezioni a clienti e distributori, anche a distanza.",
+      u4t:"Marketing e comunicazione", u4:"Utilizzalo nelle newsletter, sui social e nelle attività di comunicazione.",
       brandTitle:"Scelto dai brand del design.",
       brandMore:"E molti altri, dal 2023 a oggi.",
       contactLabel:"Contatti",
@@ -594,52 +639,57 @@
       mailBody:"Buongiorno,\n\nvorrei un preventivo per il Virtual Stand al Salone del Mobile.Milano 2027.\n\nAzienda: {company}\nReferente: {name}\nPadiglione e stand: {stand}\nSuperficie: {mq} m²\n\nGrazie",
       euro:function(n){return n.toLocaleString('it-IT')+' €'},
       saloneUrl:"https://www.salonemilano.it/it/virtual-stand",
-      title:"Virtual Stand · Salone del Mobile.Milano 2027 · Living3D"
+      title:"Virtual Stand | Salone del Mobile.Milano – Living3D"
     },
     en: {
       heroAlt:"A Salone del Mobile stand turning into its 3D model",
       chip:"3D tour · tap the points",
-      cardLabel:"Product tag",
+      cardLabel:"Product Tag",
       pins:[["In-depth product card","Materials, finishes and dimensions, without leaving the tour."],["Image gallery","Close-ups and settings of spaces and products."],["Video","Products and spaces shown in motion."]],
-      pinAria:"Open the tag: ",
+      pinAria:"Open the Tag: ",
       heroLabel:"Official partner of the Salone since 2023",
-      heroTitle:"Virtual Stand\nYour stand, with us, lives all year round.",
-      heroLead:"We create a 3D digital twin of your stand during the fair. The Virtual Stand is published in the Salone’s official gallery and remains available to you, ready to embed and share across your digital channels.",
+      heroTitle:"Virtual Stand\nYour stand lives all year round.",
+      heroLead:"We map your stand in 3D during the fair and turn it into a digital tool to present and promote your collections even after the Salone.",
       heroDate:"13–18 April 2027 · Fiera Milano, Rho",
       ctaQuote:"Request a quote", ctaQuoteM:"Request the quote", ctaPrice:"Pricing",
       whatLabel:"What is the Virtual Stand",
-      whatTitle:"Your stand, open online.",
-      whatLead:"A digital, interactive reproduction of your stand, accessible from any device. Those who missed the fair can discover it; those who visited can come back and explore the collections in more depth.",
-      what1:"Instant access via link or QR code, no app needed.",
-      what2:"Interactive product cards with images, descriptions and contact details.",
-      what3:"Share it freely with your clients and embed it in your digital channels.",
-      what4:"12 months of hosting included, with the option to renew.",
+      whatTitle:"Your stand, ready to explore online.",
+      whatLead:"A digital, interactive reproduction of your stand, accessible from computer, tablet and smartphone. Those who missed the fair can discover it, while those who visited can come back and explore the collections in more depth.",
+      what1:"Access via link or QR code, no app needed.",
+      what2:"Self-guided navigation inside the stand in 3D.",
+      what3:"Interactive product cards with images, descriptions and contacts.",
+      what4:"Sharing and embedding across your digital channels.",
       tourAlt:"The Calligaris stand in the Virtual Stand, with the Nogu table card open",
-      tourCaption:"Calligaris · Salone del Mobile 2025 · actual tour interface",
+      tourCaption:"Calligaris · Salone del Mobile 2026 · actual tour interface", tourLink:"Explore the Virtual Stand",
       partLabel:"The partnership",
       partTitle:"Since 2023, Living3D has been the official partner of the Salone del Mobile.Milano for the Virtual Stand service.",
       n1:"consecutive editions, from 2023 to 2027", n2:"Virtual Stands created, 2023–2026", n3:"exhibitors served, 2023–2026", n4b:"Pass", n4:"fair access and photography permits, handled and included",
-      galLead:"Besides your own digital channels, your Virtual Stand is published on the official Virtual Stand page of salonemilano.it, with a direct link to the virtual tour, open to buyers and visitors even after the fair.",
+      galLead:"The Virtual Stand is a communication tool for your digital channels. The dedicated page on salonemilano.it offers additional visibility with buyers and visitors, even after the fair.",
       galLink:"Go to the Salone Virtual Stand page",
       howLabel:"How it works",
-      howTitle:"Five steps, minimal effort for the exhibitor.",
+      howTitle:"Five steps, minimal effort for the Exhibitor.",
       s1t:"Request", s1:"Tell us your stand size in m²: you get a quote and dedicated support.",
       s2t:"Confirmation", s2:"We agree on date and time. We handle passes, access and permits.",
       s3t:"3D mapping", s3:"Site visit, requirements and lighting. Independent scanning after closing hours.",
-      s4t:"Product tags *", s4:"Share your content following our guidelines: before, during or after the Salone.",
+      s4t:"Product Tags *", s4:"Share your content following our guidelines: before, during or after the Salone.",
       s5t:"Delivery", s5:"Post-production, link, iframe, integration support and publication on the Salone website.",
-      tagNote:"* Product tags: engage visitors with multimedia content. They add a deeper level of interaction, letting visitors open in-depth product cards, images and videos about spaces and products.",
+      tagNote:"* Product Tags: engage visitors with multimedia content. They add a deeper level of interaction, letting visitors open in-depth product cards, images and videos about spaces and products.",
       band:"Delivery within 48 hours of mapping.", band2:"Capture after closing hours (approximately 7:30 pm – 8:30 am, to be agreed).",
       priceLabel:"Prices",
       priceTitle:"Pricing",
       priceLead:"The price depends on the size of your stand. Enter the square metres and see the total.",
-      inc1:"10 product tags", inc2:"12 months of hosting included, with the option to renew", inc3:"Publication in the Salone gallery", inc4:"Fiera Milano access and photography permit",
+      inc1:"10 Product Tags", inc2:"12 months of hosting included, with the option to renew", inc3:"Publication in the Salone gallery", inc4:"Fiera Milano access and photography permit",
       calcLabel:"How many square metres is your stand?",
       eb:"Early Booking price", ord:"Standard price: ", vat:"VAT excluded",
       over:"Above 400 m² we prepare a custom quote.",
-      note1:"Extra product tags: €15 each. Renewal after 12 months: €60 per year.",
+      note1:"Extra Product Tags: €15 each. Renewal after 12 months: €60 per year.",
       note2:"Early Booking: sign up by 16 February 2027.",
-      brandLabel:"Who chose it",
+      brandLabel:"Who chose us",
+      useLabel:"Benefits and uses", useTitle:"Make the most of your investment in the fair.",
+      u1t:"Sales follow-up", u1:"Share your stand and collections with the buyers and clients you met at the fair.",
+      u2t:"Website", u2:"Embed the Virtual Stand in the pages dedicated to your collections.",
+      u3t:"Export and sales network", u3:"Present your collections to clients and distributors, even remotely.",
+      u4t:"Marketing and communication", u4:"Use it in newsletters, on social media and across your communication activities.",
       brandTitle:"Chosen by design brands.",
       brandMore:"And many more, since 2023.",
       contactLabel:"Contact",
@@ -662,15 +712,15 @@
       mailBody:"Hello,\n\nI would like a quote for the Virtual Stand at the Salone del Mobile.Milano 2027.\n\nCompany: {company}\nContact: {name}\nHall and stand: {stand}\nSize: {mq} m²\n\nThank you",
       euro:function(n){return '€'+n.toLocaleString('en-GB')},
       saloneUrl:"https://www.salonemilano.it/en/virtual-stand",
-      title:"Virtual Stand · Salone del Mobile.Milano 2027 · Living3D"
+      title:"Virtual Stand | Salone del Mobile.Milano – Living3D"
     }
   };
 
   var lang='it';
   try{
-    var q=new URLSearchParams(location.search).get('lang')||(/^\/en\/?$/.test(location.pathname)?'en':null), saved=null;
+    var pl=(location.pathname.match(/^\/(it|en)\/?$/)||[])[1], q=new URLSearchParams(location.search).get('lang'), saved=null;
     try{saved=localStorage.getItem('l3d-lang')}catch(e){}
-    lang=(q==='en'||q==='it')?q:(saved==='en'||saved==='it')?saved:((navigator.language||'it').toLowerCase().indexOf('it')===0?'it':'en');
+    lang=pl?pl:(q==='en'||q==='it')?q:document.documentElement.lang==='en'?'en':'it';
   }catch(e){}
 
   // Monitoraggio anonimo (contatori aggregati, nessun cookie né identificativo)
@@ -701,7 +751,7 @@
     document.querySelectorAll('.js-salone').forEach(function(a){a.href=t.saloneUrl});
     document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.setLang===l))});
     try{localStorage.setItem('l3d-lang',l)}catch(e){}
-    try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
+    try{if(location.protocol!=='file:'){var u=new URL(location.href);u.searchParams.delete('lang');u.pathname='/'+l;history.replaceState(null,'',u)}}catch(e){}
     calc();
     if(typeof labelPins==='function')labelPins();
     var fb=document.getElementById('f-submit');if(fb&&fb.disabled)fb.firstElementChild.textContent=t.sending;

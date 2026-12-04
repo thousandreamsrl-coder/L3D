@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Virtual Stand | Salone del Mobile.Milano – Living3D</title>
+<meta name="description" content="Living3D Virtual Stand for the Salone del Mobile.Milano: we map your stand in 3D during the fair and publish it on the official Salone page, ready to share across your digital channels.">
+<link rel="canonical" href="https://salone.living3d.it/en">
+<link rel="alternate" hreflang="it" href="https://salone.living3d.it/it">
+<link rel="alternate" hreflang="en" href="https://salone.living3d.it/en">
+<link rel="alternate" hreflang="x-default" href="https://salone.living3d.it/it">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Virtual Stand | Salone del Mobile.Milano – Living3D">
+<meta property="og:description" content="Living3D Virtual Stand for the Salone del Mobile.Milano: we map your stand in 3D during the fair and publish it on the official Salone page, ready to share across your digital channels.">
+<meta property="og:url" content="https://salone.living3d.it/en">
+<meta property="og:image" content="https://salone.living3d.it/assets/hero.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Bodoni:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#EC0E00; --black:#000; --ink:#222; --mute:#5E5E5E; --grey:#F0F0F0; --line:#D6D6D6; --dark:#292828; --white:#FFFFFF;
+    --serif:'Libre Bodoni',Georgia,'Times New Roman',serif;
+    --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --grad:linear-gradient(90deg,#F7991D,#D12B71);
+    --pad:20px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);font-size:19px;line-height:1.55;color:var(--ink);background:#fff}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--black);letter-spacing:-0.01em;margin:0}
+  h1{font-size:clamp(38px,7.5vw,68px);line-height:1.06}
+  h2{font-size:clamp(32px,6vw,52px);line-height:1.1}
+  p{margin:0}
+
+  /* One container for the whole page */
+  .page{max-width:1240px;margin:0 auto;padding:0 12px}
+  .block{position:relative;padding:48px var(--pad);overflow:hidden}
+  .block + .block{margin-top:12px}
+  .grey{background:var(--grey)}
+  .stack{display:grid;gap:22px;position:relative}
+  .lead{font-size:21px;max-width:720px}
+
+  .label{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+  .label::before{content:"";width:36px;height:4px;background:var(--grad);flex:none}
+  /* On red: never gradients, flat white only */
+  .on-red .label{color:var(--white)}
+  .on-red .label::before{background:var(--white)}
+
+  /* Header */
+  .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.2) blur(6px)}
+  .top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:0 var(--pad);border-bottom:1px solid var(--line)}
+  .brands{display:flex;align-items:center;gap:14px;min-width:0}
+  .brands img.l3d{height:28px;width:auto}
+  .brands .sep{width:1px;height:28px;background:var(--line)}
+  .brands img.sdm{height:16px;width:auto}
+  .top-r{display:flex;align-items:center;gap:10px;flex:none}
+  .top-pdf{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;background:var(--red);color:#fff;text-decoration:none;font:700 16px/1 var(--sans)}
+  .top-pdf small{font:600 12px/1 var(--sans);letter-spacing:.06em;opacity:.8}
+  .top-pdf:hover{background:#c40c00}
+  .top-pdf:focus-visible{outline:4px solid #000;outline-offset:3px}
+  @media (max-width:599px){.top-pdf span,.top-pdf small{display:none}.top-pdf{padding:0 12px}}
+  .lang{display:flex;border:2px solid var(--black)}
+  .lang button{font:700 16px/1 var(--sans);padding:12px 14px;min-width:52px;min-height:48px;border:0;background:#fff;color:var(--black);cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--black);color:#fff}
+
+  /* Hero (inside the container) */
+  .hero{display:grid;margin-top:12px}
+  .hero-media{position:relative;overflow:hidden;background:#2b2b2b;aspect-ratio:3/2}
+  .hero-media img{width:100%;height:100%;object-fit:cover}
+  .scan{position:absolute;top:0;bottom:0;width:2px;left:0;background:#fff;box-shadow:0 0 18px 4px rgba(255,255,255,.55);opacity:0;animation:scan 3.2s cubic-bezier(.6,0,.2,1) .6s 1 forwards}
+  @keyframes scan{0%{left:-2%;opacity:0}8%{opacity:1}85%{opacity:1}100%{left:102%;opacity:0}}
+  .pin{position:absolute;z-index:2;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;background:var(--red);color:#fff;font:700 13px/24px var(--sans);text-align:center;padding:0;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;transform:scale(.3);transition:opacity .35s, transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .pin.show{opacity:1;transform:scale(1)}
+  .pin::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid #fff;animation:pulse 2.4s ease-out infinite;pointer-events:none}
+  .pin[aria-expanded="true"]{background:#fff;color:var(--red);border-color:var(--red);transform:scale(1.15)}
+  @media (prefers-reduced-motion:reduce){.pin,.card{transition:none}.pin::after{animation:none;opacity:0}}
+  @keyframes pulse{0%{transform:scale(.45);opacity:1}100%{transform:scale(1.35);opacity:0}}
+  .card{position:absolute;z-index:3;width:236px;background:#fff;color:var(--black);padding:14px 16px 16px;box-shadow:0 14px 40px rgba(0,0,0,.35);opacity:0;transform:translateY(6px);transition:opacity .25s, transform .25s;pointer-events:none}
+  .card.open{opacity:1;transform:none;pointer-events:auto}
+  .card small{display:block;font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+  .card strong{display:block;font:400 24px/1.1 var(--serif);margin-bottom:6px}
+  .card span{display:block;font-size:15px;line-height:1.4;color:var(--ink)}
+  .card::after{content:"";position:absolute;left:var(--ax,50%);bottom:-8px;width:16px;height:16px;margin-left:-8px;background:#fff;transform:rotate(45deg)}
+  .card.below::after{bottom:auto;top:-8px}
+  .card{width:270px}
+  .card-row{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+  .card-row small{margin-bottom:4px}
+  .card-row strong{margin:0;font-size:22px}
+  .ico{flex:none;width:40px;height:40px;background:var(--red) center/22px no-repeat}
+  .ico.doc{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>')}
+  .ico.img{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="5" width="18" height="14"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>')}
+  .ico.vid{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>')}
+  .dots{display:flex;gap:6px;margin-top:12px}
+  .dots b{width:18px;height:3px;background:var(--line)}
+  .dots b.on{background:var(--red)}
+  @media (max-width:599px){
+    .hero-media{aspect-ratio:4/3}
+    .card{left:10px!important;right:10px;top:10px!important;bottom:auto;width:auto}
+    .card::after{display:none}
+    .card.open ~ .chip-tour{opacity:0}
+  }
+  .chip-tour{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--black);font:600 14px/1 var(--sans);padding:12px 14px}
+  .chip-tour i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.6s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .hero-copy{background:var(--red);color:#fff;padding:36px var(--pad) 32px;display:flex;flex-direction:column;gap:36px}
+  .hero-main{display:flex;flex-direction:column}
+  .hero-brands{background:#fff;padding:18px 22px}
+  .partner-badge{align-self:flex-start;margin:0 0 22px;background:#fff;color:var(--red);font:700 13px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px}
+
+  .hero-main h1{text-wrap:balance}
+  .hero-main .lead{margin:22px 0 0;line-height:1.5;opacity:.94}
+  .hero-main .btns{margin-top:32px}
+  .hero-date{margin:0;padding-top:16px;border-top:1px solid rgba(255,255,255,.4);font-size:15px;letter-spacing:.02em}
+  .hero-copy h1{color:#fff}
+  .hero-copy .lead{font-size:19px;max-width:30em}
+  .hero-brands{display:flex;align-items:center;gap:16px;flex-wrap:nowrap}
+  .hero-brands img.l3d{height:32px;width:auto}
+  .hero-brands .sep{width:1px;height:32px;background:var(--line)}
+  .hero-brands img.sdm{height:18px;width:auto}
+  .date{font-weight:600;font-size:17px}
+
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:16px 26px;font:700 19px/1.2 var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s, background .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn-white{background:#fff;color:var(--red)}
+  .btn-ghost{background:transparent;color:#fff;border-color:#fff}
+  .btn-ghost:hover{background:#fff;color:var(--red)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-pdf small{white-space:nowrap;font:600 13px/1 var(--sans);opacity:.75;letter-spacing:.04em}
+  .btn-pdf:hover .dl{transform:translateY(2px)}.dl{transition:transform .2s}
+  @media (max-width:599px){.contact .btns .btn{width:100%}}
+  .contact .mark{position:absolute;right:56px;bottom:56px;height:132px;width:auto;z-index:1}
+  @media (max-width:899px){.contact .mark{height:72px;right:24px;bottom:24px}.contact .small{padding-right:80px}}
+  /* Modulo richiesta */
+  .qform{margin-top:8px;max-width:820px}
+  .qform input,.fcheck,#f-done{scroll-margin-top:110px;scroll-margin-bottom:120px}
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+  .f{display:grid;gap:8px;align-content:start}
+  .f label{font:600 15px/1.2 var(--sans);color:#fff}
+  .f label em{font-style:normal;font-weight:400;color:#bdbdbd}
+  .qform input:not([type=checkbox]){width:100%;height:56px;padding:0 16px;border:2px solid #fff;border-radius:0;background:#fff;color:var(--black);font:500 18px/1 var(--sans);-webkit-appearance:none;appearance:none}
+  .qform input::placeholder{color:#9a9a9a}
+  .qform input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(236,14,0,.35)}
+  .fmq{position:relative}.fmq input{padding-right:52px!important}
+  .fmq span{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#555;font:600 17px/1 var(--sans);pointer-events:none}
+  .qform input[type=number]{-moz-appearance:textfield}.qform input[type=number]::-webkit-inner-spin-button,.qform input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  .ferr{display:none;color:#ff8a80;font:600 14px/1.3 var(--sans)}
+  .f.bad .ferr,.ferr-privacy.show{display:block}
+  .f.bad input{border-color:#ff5a4f!important}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .fcheck{display:flex;gap:12px;align-items:flex-start;margin:22px 0 4px;font-size:15px;line-height:1.45;color:#e6e6e6;cursor:pointer;max-width:640px}
+  .fcheck input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--red)}
+  .fcheck a{color:#fff}
+  .ferr-privacy{margin:0 0 4px 34px}
+  .qform .btns{margin-top:18px}
+  .qform button.btn{font-family:var(--sans)}
+  .qform button[disabled]{opacity:.7;cursor:progress}
+  .fstatus{margin:14px 0 0;font-size:15px;color:#ff8a80;min-height:0}
+  .fstatus:empty{display:none}
+  .fstatus a{color:#fff}
+  .qdone{margin-top:8px;max-width:640px;border-left:4px solid var(--red);padding:6px 0 6px 24px;display:grid;gap:12px;justify-items:start}
+  .qdone[hidden]{display:none}
+  .qdone h3{font:400 clamp(28px,3.4vw,40px)/1.1 var(--serif);color:#fff;margin:0}
+  .qdone p{margin:0;color:#e6e6e6;font-size:17px;line-height:1.5}
+  .qdone .qdone-k{font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#ff5a4f}
+  .contact .mail{font-size:17px;font-weight:400;color:#cfcfcf}
+  .contact .mail a{color:#fff;font-weight:700}
+  .contact .faq{margin:-4px 0 0}
+  .contact .faq a{display:inline-flex;gap:8px;align-items:center;color:#fff;font:600 17px/1.3 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  .contact .faq a:hover{text-decoration-color:var(--red)}
+  @media (max-width:699px){.qgrid{grid-template-columns:1fr;gap:16px}}
+  .btn .arr{transition:transform .2s}.btn:hover .arr{transform:translateX(4px)}
+  .btn:focus-visible,.lang button:focus-visible,.chip:focus-visible,input:focus-visible{outline:4px solid #000;outline-offset:3px}
+
+  /* Mesh decorations (Living3D DNA) */
+  .mesh{position:absolute;pointer-events:none;width:720px;height:480px;background:url(assets/mesh.svg) center/contain no-repeat;opacity:.9}
+  .mesh.tr{top:-120px;right:-260px}
+  .mesh.bl{bottom:-180px;left:-300px;transform:rotate(180deg)}
+  .mesh.w{background-image:url(assets/mesh-white.svg)}
+
+  /* What it is */
+  .figure{margin:0;position:relative}
+  .figure .frame{position:relative;border:1px solid var(--line);overflow:hidden}
+  .figure .frame::after{content:"";position:absolute;right:-1px;top:-1px;width:56px;height:56px;border-top:4px solid var(--red);border-right:4px solid var(--red)}
+  .uses{display:grid;gap:0}
+  .use{padding:18px 0;display:grid;gap:8px}
+  .use strong{font:400 25px/1.25 var(--serif);color:var(--black)}
+  .use strong::before{content:"";display:block;width:36px;height:3px;background:var(--red);margin-bottom:16px}
+  .figure figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px}
+  .figure figcaption .link{white-space:nowrap;font-size:16px}
+  .figure a.frame{display:block}
+  .figure .frame img{display:block;width:100%;height:auto}
+  .cose-text{display:grid;gap:32px}
+  .cose-fig{margin-top:40px}
+  .figure figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+  .checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .checks li{display:flex;gap:14px;align-items:flex-start;font-size:20px}
+  .checks li::before{content:"";flex:none;width:26px;height:26px;margin-top:2px;background:var(--red);
+    -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>') center/contain no-repeat;
+            mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>') center/contain no-repeat}
+
+  /* Numbers */
+  .nums{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+  .num{padding:22px 0;border-bottom:1px solid var(--line)}
+  .num:nth-child(odd){padding-right:16px;border-right:1px solid var(--line)}
+  .num:nth-child(even){padding-left:16px}
+  .num b{display:block;font:400 clamp(56px,12vw,96px)/1 var(--serif);color:var(--red);font-variant-numeric:lining-nums tabular-nums}
+  .num span{display:block;font-size:17px;line-height:1.35;margin-top:8px}
+  .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .gal a{display:block;background:#fff;text-decoration:none;overflow:hidden}
+  .gal .ph{overflow:hidden}
+  .gal img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
+  .gal a:hover img{transform:scale(1.06)}
+  .gal div.t{padding:10px 12px 12px;border-top:3px solid transparent;transition:border-color .2s}
+  .gal a:hover div.t{border-top-color:var(--red)}
+  .gal strong{display:block;font:400 19px/1.2 var(--serif);color:var(--black)}
+  .gal small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+  .link{font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:4px;font-size:19px}
+
+  /* Steps */
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:72px 1fr;gap:12px;padding:22px 0;border-top:1px solid var(--black)}
+  .steps li::before{content:counter(s,decimal-leading-zero);font:400 46px/1 var(--serif);color:var(--red)}
+  .steps strong{display:block;font:400 25px/1.25 var(--serif);color:var(--black);margin-bottom:4px}
+  #come .note{font-size:16px;line-height:1.5;color:var(--mute);max-width:900px;margin:4px 0 8px}
+  .band{background:var(--red);color:#fff;padding:26px var(--pad);display:flex;gap:20px;align-items:center;position:relative;overflow:hidden}
+  .band b{font:400 clamp(64px,14vw,120px)/0.9 var(--serif)}
+  .band span{font-size:21px;font-weight:600;max-width:420px}
+  .band-t{display:grid;gap:6px;position:relative}
+  .band-t span{display:block}
+  .band-t small{font-size:16px;line-height:1.45;opacity:.9;max-width:460px}
+
+  /* Price */
+  .calc{background:#fff;border:2px solid var(--black);padding:22px;display:grid;gap:16px;position:relative}
+  .calc label{font:700 20px/1.3 var(--sans);color:var(--black)}
+  .field{display:flex;align-items:center;gap:10px}
+  .field input{width:100%;max-width:220px;font:700 34px/1 var(--sans);padding:14px 16px;border:2px solid var(--black);border-radius:0;color:var(--black);-moz-appearance:textfield}
+  .field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .field .unit{font:700 28px/1 var(--sans)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{font:600 18px/1 var(--sans);padding:14px 18px;min-height:52px;border:2px solid var(--line);background:#fff;cursor:pointer}
+  .chip[aria-pressed="true"]{border-color:var(--red);color:var(--red)}
+  .result{background:var(--grey);padding:20px}
+  .result .eb{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+  .result .price{font:400 clamp(56px,14vw,92px)/1 var(--serif);color:var(--red);margin:6px 0 8px;font-variant-numeric:lining-nums tabular-nums}
+  .result .ord{font-size:18px}
+  .result .vat{font-size:15px;color:var(--mute);margin-top:4px}
+  .notes{font-size:15px;color:var(--mute);display:grid;gap:6px}
+
+  /* Logo marquee */
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .track{display:flex;width:max-content;animation:slide 38s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .track div{display:flex;align-items:center;justify-content:center;height:96px;width:190px;padding:0 22px;flex:none}
+  .track img{max-height:34px;width:auto;object-fit:contain}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  .more{font-size:18px;color:var(--mute)}
+
+  /* Contact */
+  .contact{background:var(--dark);color:#fff}
+  .contact h2{color:#fff}
+  .contact .label{color:#fff}
+  .contact .mail{word-break:break-word}
+  .contact .small{font-size:15px;color:#cfcfcf}
+  footer{padding:26px var(--pad) 110px;font-size:14px;color:var(--mute);display:grid;gap:12px}
+  footer img{height:22px;width:auto}
+
+  /* Reveal on scroll */
+  .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+  .js .rv.in{opacity:1;transform:none}
+
+  /* Sticky CTA (mobile) */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+  .sticky.on{transform:none}
+  .sticky .btn{width:100%}
+
+  @media (max-width:599px){
+    .cose-fig{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
+    .cose-fig .frame{border-left:0;border-right:0}
+    .cose-fig figcaption{padding:0 var(--pad)}
+    .brands .sep,.brands img.sdm{display:none}
+    .hero-brands{flex-wrap:nowrap;gap:14px}
+    .hero-brands img.l3d{height:26px}.hero-brands .sep{height:26px}.hero-brands img.sdm{height:15px}
+    .mesh{width:480px;height:320px}
+    .mesh.tr{right:-240px;top:-110px}
+  }
+  @media (min-width:860px){
+    :root{--pad:56px}
+    body{font-size:20px}
+    .page{padding:0 24px}
+    .block{padding:72px var(--pad)}
+    .block + .block{margin-top:16px}
+    .hero{grid-template-columns:1.05fr 1fr;min-height:680px;margin-top:16px}
+    .hero-media{aspect-ratio:auto;order:2}
+    .hero-copy{padding:64px var(--pad) 40px;justify-content:space-between}
+    .hero-brands{gap:clamp(14px,1.8vw,26px);padding:clamp(16px,1.9vw,24px) clamp(18px,2.2vw,30px)}
+    .hero-brands img.l3d{height:clamp(24px,2.6vw,36px)}
+    .hero-brands .sep{height:clamp(24px,2.6vw,36px)}
+    .hero-brands img.sdm{height:clamp(14px,1.5vw,21px)}
+    .partner-badge{margin-bottom:28px;font-size:14px;padding:10px 16px}
+    .hero-main{margin:auto 0}
+    .hero-main h1{font-size:clamp(44px,4.6vw,62px);line-height:1.04;letter-spacing:-0.015em}
+    .hero-main .lead{margin-top:28px;font-size:20px;max-width:26em}
+    .hero-main .btns{margin-top:40px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+    .cose-text{grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+    .cose-fig{margin-top:56px}
+    .nums{grid-template-columns:repeat(4,1fr)}
+    .num,.num:nth-child(odd),.num:nth-child(even){padding:22px 20px;border-right:1px solid var(--line)}
+    .num:first-child{padding-left:0}.num:last-child{border-right:0}
+    .gal{grid-template-columns:repeat(4,1fr)}
+    .uses{grid-template-columns:repeat(4,1fr);border-top:0}
+    .use{padding:0 28px 0 0;border-bottom:0}
+    .use+.use{padding-left:28px;border-left:1px solid var(--line)}
+    .use strong{min-height:2.5em}
+    .sticky{display:none}
+    footer{padding-bottom:30px;grid-template-columns:auto 1fr auto;align-items:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .rv{opacity:1;transform:none}
+    .track{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));width:auto}
+    .track .dup{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <div class="bar">
+    <div class="brands">
+      <img class="l3d" src="assets/living3d.svg" alt="Living3D" width="105" height="28">
+      <span class="sep" aria-hidden="true"></span>
+      <img class="sdm" src="assets/salone-logo.png" alt="Salone del Mobile.Milano" width="170" height="16">
+    </div>
+    <div class="top-r">
+    <a class="top-pdf js-pdf" href="assets/Living3D_VirtualStand_2027_EN.pdf" download><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg><span data-i18n="topPdf">Presentation</span><small>PDF</small></a>
+    <div class="lang" role="group" aria-label="Lingua / Language">
+      <button type="button" data-set-lang="it" aria-pressed="false">IT</button>
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+    </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-media">
+      <img src="assets/hero.jpg" alt="A Salone del Mobile stand turning into its 3D model" data-i18n-alt="heroAlt" width="1500" height="1000">
+      <span class="scan" aria-hidden="true"></span>
+      <div id="pins"></div>
+      <div class="card" id="card" role="status" aria-live="polite"><div class="card-row"><i class="ico" id="card-i" aria-hidden="true"></i><div><small data-i18n="cardLabel">Product Tag</small><strong id="card-t"></strong></div></div><span id="card-d"></span><div class="dots" aria-hidden="true"><b></b><b></b><b></b></div></div>
+      <span class="chip-tour"><i aria-hidden="true"></i><span data-i18n="chip">3D tour · tap the points</span></span>
+    </div>
+    <div class="hero-copy on-red">
+      <div class="hero-brands">
+        <img class="l3d" src="assets/living3d.svg" alt="Living3D" width="120" height="32">
+        <span class="sep" aria-hidden="true"></span>
+        <img class="sdm" src="assets/salone-logo.png" alt="Salone del Mobile.Milano" width="190" height="18">
+      </div>
+      <div class="hero-main">
+        <p class="partner-badge"><span data-i18n="heroLabel">Official partner of the Salone since 2023</span></p>
+        <h1 data-i18n="heroTitle" style="white-space:pre-line">Virtual Stand
+Your stand lives all year round.</h1>
+        <p class="lead" data-i18n="heroLead">We map your stand in 3D during the fair and turn it into a digital tool to present and promote your collections even after the Salone.</p>
+        <div class="btns">
+          <a class="btn btn-white js-form" href="#richiesta"><span data-i18n="ctaQuote">Request a quote</span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#prezzi" data-i18n="ctaPrice">Pricing</a>
+        </div>
+      </div>
+      <p class="date hero-date" data-i18n="heroDate">13–18 April 2027 · Fiera Milano, Rho</p>
+    </div>
+  </div>
+
+  <!-- Cos'è -->
+  <section class="block" id="cose">
+    <div class="cose-text rv">
+      <div class="stack">
+        <p class="label" data-i18n="whatLabel">What is the Virtual Stand</p>
+        <h2 data-i18n="whatTitle">Your stand, ready to explore online.</h2>
+        <p class="lead" data-i18n="whatLead">A digital, interactive reproduction of your stand, accessible from computer, tablet and smartphone. Those who missed the fair can discover it, while those who visited can come back and explore the collections in more depth.</p>
+      </div>
+      <ul class="checks">
+        <li data-i18n="what1">Access via link or QR code, no app needed.</li>
+        <li data-i18n="what2">Self-guided navigation inside the stand in 3D.</li>
+        <li data-i18n="what3">Interactive product cards with images, descriptions and contacts.</li>
+        <li data-i18n="what4">Sharing and embedding across your digital channels.</li>
+      </ul>
+    </div>
+    <figure class="figure cose-fig rv">
+      <a class="frame" href="https://my.matterport.com/show/?m=KUeWZbo6ALY" target="_blank" rel="noopener"><img src="assets/tour-calligaris.jpg" alt="The Calligaris stand in the Virtual Stand, with the Nogu table card open" data-i18n-alt="tourAlt" width="1920" height="869" loading="lazy"></a>
+      <figcaption><span data-i18n="tourCaption">Calligaris · Salone del Mobile 2026 · actual tour interface</span> <a class="link" href="https://my.matterport.com/show/?m=KUeWZbo6ALY" target="_blank" rel="noopener"><span data-i18n="tourLink">Explore the Virtual Stand</span> ↗</a></figcaption>
+    </figure>
+  </section>
+
+  <!-- Partnership -->
+  <section class="block grey" id="salone">
+    <span class="mesh tr" aria-hidden="true"></span>
+    <div class="stack">
+      <p class="label rv" data-i18n="partLabel">The partnership</p>
+      <h2 class="rv" data-i18n="partTitle" style="max-width:980px">Since 2023, Living3D has been the official partner of the Salone del Mobile.Milano for the Virtual Stand service.</h2>
+      <div class="nums rv">
+        <div class="num"><b data-count="5">5</b><span data-i18n="n1">consecutive editions, from 2023 to 2027</span></div>
+        <div class="num"><b data-count="170">170</b><span data-i18n="n2">Virtual Stands created, 2023–2026</span></div>
+        <div class="num"><b data-count="109">109</b><span data-i18n="n3">exhibitors served, 2023–2026</span></div>
+        <div class="num"><b data-i18n="n4b">Pass</b><span data-i18n="n4">fair access and photography permits, handled and included</span></div>
+      </div>
+      <p class="lead rv" data-i18n="galLead" style="max-width:none">The Virtual Stand is a communication tool for your digital channels. The dedicated page on salonemilano.it offers additional visibility with buyers and visitors, even after the fair.</p>
+      <div class="gal rv">
+        <a href="https://www.salonemilano.it/en/virtual-stand" class="js-salone" target="_blank" rel="noopener"><div class="ph"><img src="assets/gal-calligaris.jpg" alt="" loading="lazy" width="280" height="157"></div><div class="t"><strong>Calligaris</strong><small>Pad. 18 · A11 A15 B12 B18</small></div></a>
+        <a href="https://www.salonemilano.it/en/virtual-stand" class="js-salone" target="_blank" rel="noopener"><div class="ph"><img src="assets/gal-lago.jpg" alt="" loading="lazy" width="280" height="157"></div><div class="t"><strong>Lago</strong><small>Pad. 24 · D06 D08</small></div></a>
+        <a href="https://www.salonemilano.it/en/virtual-stand" class="js-salone" target="_blank" rel="noopener"><div class="ph"><img src="assets/gal-la-cornue.jpg" alt="" loading="lazy" width="280" height="157"></div><div class="t"><strong>La Cornue</strong><small>Pad. 04 · D19</small></div></a>
+        <a href="https://www.salonemilano.it/en/virtual-stand" class="js-salone" target="_blank" rel="noopener"><div class="ph"><img src="assets/gal-art-nova.jpg" alt="" loading="lazy" width="280" height="157"></div><div class="t"><strong>Art Nova</strong><small>Pad. 14 · D35</small></div></a>
+      </div>
+      <p class="rv"><a class="link js-salone" href="https://www.salonemilano.it/en/virtual-stand" target="_blank" rel="noopener"><span data-i18n="galLink">Go to the Salone Virtual Stand page</span> ↗</a></p>
+    </div>
+  </section>
+
+  <!-- Chi l'ha scelto -->
+  <section class="block" id="brand">
+    <div class="stack">
+      <p class="label rv" data-i18n="brandLabel">Who chose us</p>
+      <h2 class="rv" data-i18n="brandTitle">Chosen by design brands.</h2>
+      <div class="marquee" aria-label="Brand">
+        <div class="track">
+          <div><img src="assets/logo-lago.png" alt="Lago"></div><div><img src="assets/logo-calligaris.png" alt="Calligaris"></div><div><img src="assets/logo-gervasoni.png" alt="Gervasoni"></div><div><img src="assets/logo-bora.png" alt="Bora"></div><div><img src="assets/logo-pedrali.png" alt="Pedrali"></div><div><img src="assets/logo-gessi.png" alt="Gessi"></div><div><img src="assets/logo-bontempi.png" alt="Bontempi Casa"></div><div><img src="assets/logo-snaidero.png" alt="Snaidero"></div><div><img src="assets/logo-sicis.png" alt="Sicis"></div><div><img src="assets/logo-fantoni.png" alt="Fantoni"></div><div><img src="assets/logo-del-tongo.png" alt="Del Tongo"></div><div><img src="assets/logo-nomon.png" alt="Nomon"></div><div><img src="assets/logo-saba.png" alt="Saba"></div><div><img src="assets/logo-talenti.png" alt="Talenti"></div><div><img src="assets/logo-dnd.png" alt="DnD"></div><div><img src="assets/logo-target-point.png" alt="Target Point"></div>
+          <div class="dup" aria-hidden="true"><img src="assets/logo-lago.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-calligaris.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-gervasoni.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-bora.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-pedrali.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-gessi.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-bontempi.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-snaidero.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-sicis.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-fantoni.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-del-tongo.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-nomon.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-saba.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-talenti.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-dnd.png" alt=""></div><div class="dup" aria-hidden="true"><img src="assets/logo-target-point.png" alt=""></div>
+        </div>
+      </div>
+      <p class="more rv" data-i18n="brandMore">And many more, since 2023.</p>
+    </div>
+  </section>
+
+  <!-- Vantaggi e utilizzi -->
+  <section class="block grey" id="vantaggi">
+    <span class="mesh tr" aria-hidden="true"></span>
+    <div class="stack">
+      <p class="label rv" data-i18n="useLabel">Benefits and uses</p>
+      <h2 class="rv" data-i18n="useTitle">Make the most of your investment in the fair.</h2>
+      <div class="uses">
+        <div class="use rv"><strong data-i18n="u1t">Sales follow-up</strong><span data-i18n="u1">Share your stand and collections with the buyers and clients you met at the fair.</span></div>
+        <div class="use rv"><strong data-i18n="u2t">Website</strong><span data-i18n="u2">Embed the Virtual Stand in the pages dedicated to your collections.</span></div>
+        <div class="use rv"><strong data-i18n="u3t">Export and sales network</strong><span data-i18n="u3">Present your collections to clients and distributors, even remotely.</span></div>
+        <div class="use rv"><strong data-i18n="u4t">Marketing and communication</strong><span data-i18n="u4">Use it in newsletters, on social media and across your communication activities.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Come funziona -->
+  <section class="block" id="come">
+    <div class="stack">
+      <p class="label rv" data-i18n="howLabel">How it works</p>
+      <h2 class="rv" data-i18n="howTitle">Five steps, minimal effort for the Exhibitor.</h2>
+      <ol class="steps">
+        <li class="rv"><div><strong data-i18n="s1t">Request</strong><span data-i18n="s1">Tell us your stand size in m²: you get a quote and dedicated support.</span></div></li>
+        <li class="rv"><div><strong data-i18n="s2t">Confirmation</strong><span data-i18n="s2">We agree on date and time. We handle passes, access and permits.</span></div></li>
+        <li class="rv"><div><strong data-i18n="s3t">3D mapping</strong><span data-i18n="s3">Site visit, requirements and lighting. Independent scanning after closing hours.</span></div></li>
+        <li class="rv"><div><strong data-i18n="s4t">Product Tags *</strong><span data-i18n="s4">Share your content following our guidelines: before, during or after the Salone.</span></div></li>
+        <li class="rv"><div><strong data-i18n="s5t">Delivery</strong><span data-i18n="s5">Post-production, link, iframe, integration support and publication on the Salone website.</span></div></li>
+      </ol>
+      <p class="note rv" data-i18n="tagNote">* Product Tags: engage visitors with multimedia content. They add a deeper level of interaction, letting visitors open in-depth product cards, images and videos about spaces and products.</p>
+      <div class="band on-red rv"><span class="mesh tr w" aria-hidden="true"></span><b>48h</b><div class="band-t"><span data-i18n="band">Delivery within 48 hours of mapping.</span><small data-i18n="band2">Capture after closing hours (approximately 7:30 pm – 8:30 am, to be agreed).</small></div></div>
+    </div>
+  </section>
+
+  <!-- Prezzi -->
+  <section class="block grey" id="prezzi">
+    <span class="mesh bl" aria-hidden="true"></span>
+    <div class="two">
+      <div class="stack rv">
+        <p class="label" data-i18n="priceLabel">Prices</p>
+        <h2 data-i18n="priceTitle">Pricing</h2>
+        <p class="lead" data-i18n="priceLead">The price depends on the size of your stand. Enter the square metres and see the total.</p>
+        <ul class="checks">
+          <li data-i18n="inc1">10 Product Tags</li>
+          <li data-i18n="inc2">12 months of hosting included, with the option to renew</li>
+          <li data-i18n="inc3">Publication in the Salone gallery</li>
+          <li data-i18n="inc4">Fiera Milano access and photography permit</li>
+        </ul>
+      </div>
+      <div class="calc rv">
+        <label for="mq" data-i18n="calcLabel">How many square metres is your stand?</label>
+        <div class="field">
+          <input id="mq" type="number" inputmode="numeric" min="1" max="2000" step="1" value="100" aria-describedby="calc-out">
+          <span class="unit">m²</span>
+        </div>
+        <div class="chips" role="group">
+          <button type="button" class="chip" data-mq="100" aria-pressed="true">100 m²</button>
+          <button type="button" class="chip" data-mq="200" aria-pressed="false">200 m²</button>
+          <button type="button" class="chip" data-mq="400" aria-pressed="false">400 m²</button>
+        </div>
+        <div class="result" id="calc-out" aria-live="polite">
+          <div class="eb" data-i18n="eb">Early Booking price</div>
+          <div class="price" id="p-eb">580 €</div>
+          <div class="ord" id="p-ord"></div>
+          <div class="vat" data-i18n="vat">VAT excluded</div>
+        </div>
+        <div class="notes">
+          <p data-i18n="note1">Extra Product Tags: €15 each. Renewal after 12 months: €60 per year.</p>
+          <p data-i18n="note2">Early Booking: sign up by 16 February 2027.</p>
+        </div>
+        <a class="btn btn-red js-form" href="#richiesta"><span data-i18n="ctaQuoteM">Request the quote</span><span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contatti -->
+  <section class="block contact" id="contatti">
+    <span class="mesh tr w" aria-hidden="true"></span>
+    <div class="stack">
+      <p class="label rv" data-i18n="contactLabel">Contact</p>
+      <h2 class="rv" data-i18n="contactTitle">Request your quote.</h2>
+      <p class="lead rv" data-i18n="contactLead">Tell us about your stand: we will reply with the quote and everything you need to go ahead.</p>
+      <form class="qform rv" id="richiesta" novalidate>
+        <div class="qgrid">
+          <div class="f"><label for="f-company" data-i18n="fCompany">Company</label><input id="f-company" name="company" autocomplete="organization" maxlength="120" required><small class="ferr" data-i18n="eReq">Required field</small></div>
+          <div class="f"><label for="f-name" data-i18n="fName">Full name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required><small class="ferr" data-i18n="eReq">Required field</small></div>
+          <div class="f"><label for="f-email" data-i18n="fEmail">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required><small class="ferr" data-i18n="eEmail">Enter a valid e-mail address</small></div>
+          <div class="f"><label for="f-phone"><span data-i18n="fPhone">Phone</span> <em data-i18n="opt">(optional)</em></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40"></div>
+          <div class="f"><label for="f-mq" data-i18n="fMq">Stand size</label><div class="fmq"><input id="f-mq" name="mq" type="number" inputmode="numeric" min="1" max="100000" required><span>m²</span></div><small class="ferr" data-i18n="eMq">Enter your stand size in m²</small></div>
+          <div class="f"><label for="f-stand"><span data-i18n="fStand">Hall and stand</span> <em data-i18n="opt">(optional)</em></label><input id="f-stand" name="stand" maxlength="80" placeholder="e.g. Hall 18 · Stand D18" data-i18n-ph="phStand"></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="fcheck" for="f-privacy"><input id="f-privacy" name="privacy" type="checkbox" required><span><span data-i18n="fPrivacy">I agree to the processing of my data to receive the quote, as described in the </span><a href="https://www.iubenda.com/privacy-policy/78453770" target="_blank" rel="noopener" data-i18n="fPrivacyLink">privacy policy</a>.</span></label>
+        <small class="ferr ferr-privacy" data-i18n="ePrivacy">Consent is required to send the request</small>
+        <div class="btns">
+          <button class="btn btn-white" type="submit" id="f-submit"><span data-i18n="fSend">Send the request</span><span class="arr" aria-hidden="true">→</span></button>
+          <a class="btn btn-ghost btn-pdf" id="pdf" href="assets/Living3D_VirtualStand_2027_EN.pdf" download><svg class="dl" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg><span data-i18n="ctaPdf">Download the presentation</span><small class="pdf-meta">PDF · 10 MB</small></a>
+        </div>
+        <p class="fstatus" id="f-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="qdone" id="f-done" tabindex="-1" hidden>
+        <p class="qdone-k" data-i18n="doneK">Request sent</p>
+        <h3 data-i18n="doneT">Thank you, we have received your request.</h3>
+        <p id="f-done-p"></p>
+        <a class="btn btn-ghost btn-pdf js-pdf" href="assets/Living3D_VirtualStand_2027_EN.pdf" download><svg class="dl" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg><span data-i18n="ctaPdf">Download the presentation</span><small class="pdf-meta">PDF · 10 MB</small></a>
+      </div>
+      <p class="mail rv"><span data-i18n="orWrite">Or write to us at</span> <a href="mailto:info.virtualstand@living3d.it">info.virtualstand@living3d.it</a></p>
+      <p class="faq rv"><a href="https://live.living3d.it/faq.html" target="_blank" rel="noopener"><span data-i18n="faq">Service FAQ</span> <span aria-hidden="true">↗</span></a></p>
+      <p class="small rv" data-i18n="also">On request: advanced product cards, wishlist, dedicated landing page, Virtual Showroom, renders and AI animation.</p>
+    </div>
+    <img class="mark" src="assets/l3d-mark-white.svg" alt="" aria-hidden="true" width="239" height="273">
+  </section>
+</main>
+
+<footer>
+  <img src="assets/living3d.svg" alt="Living3D" width="83" height="22">
+  <p>Living3D S.r.l. · Via Monte Rosa 19, 20149 Milano (MI) · <a href="https://www.living3d.it" target="_blank" rel="noopener">living3d.it</a> · <a href="https://live.living3d.it/faq.html" target="_blank" rel="noopener" data-i18n="faq">Service FAQ</a></p>
+  <p data-i18n="foot">Virtual Stand · Salone del Mobile.Milano 2027</p>
+</footer>
+
+</div>
+
+<div class="sticky" id="sticky"><a class="btn btn-red js-form" href="#richiesta"><span data-i18n="ctaQuote">Request a quote</span><span class="arr" aria-hidden="true">→</span></a></div>
+
+<script>
+(function(){
+  var T = {
+    it: {
+      heroAlt:"Uno stand del Salone del Mobile che diventa il suo modello 3D",
+      chip:"Tour 3D · tocca i punti",
+      cardLabel:"Tag prodotto",
+      pins:[["Scheda di approfondimento","Materiali, finiture e misure del prodotto, senza uscire dal tour."],["Galleria immagini","Dettagli e ambientazioni di spazi e prodotti."],["Video","Prodotti e ambienti mostrati in movimento."]],
+      pinAria:"Apri il Tag: ",
+      heroLabel:"Partner ufficiale del Salone dal 2023",
+      heroTitle:"Virtual Stand\nIl tuo stand vive tutto l’anno.",
+      heroLead:"Mappiamo il tuo stand in 3D durante la fiera e lo trasformiamo in uno strumento digitale per presentare e promuovere le tue collezioni anche dopo il Salone.",
+      heroDate:"13–18 aprile 2027 · Fiera Milano, Rho",
+      ctaQuote:"Richiedi un preventivo", ctaQuoteM:"Richiedi il preventivo", ctaPrice:"Costi",
+      whatLabel:"Che cos’è il Virtual Stand",
+      whatTitle:"Il tuo stand da esplorare online.",
+      whatLead:"Una riproduzione digitale e interattiva del tuo stand, accessibile da PC, tablet e smartphone. Chi non ha partecipato alla fiera può scoprirlo, mentre chi l’ha visitato può tornarci e approfondire le collezioni.",
+      what1:"Accesso tramite link o QR code, senza app.",
+      what2:"Navigazione autonoma all’interno dello stand in 3D.",
+      what3:"Schede prodotto interattive con immagini, descrizioni e contatti.",
+      what4:"Condivisione e integrazione nei tuoi canali digitali.",
+      tourAlt:"Stand Calligaris nel Virtual Stand, con la scheda del tavolo Nogu aperta",
+      tourCaption:"Calligaris · Salone del Mobile 2026 · interfaccia reale del tour", tourLink:"Esplora il Virtual Stand",
+      partLabel:"La partnership",
+      partTitle:"Dal 2023 Living3D è partner ufficiale del Salone del Mobile.Milano per il servizio Virtual Stand.",
+      n1:"edizioni consecutive, dal 2023 al 2027", n2:"Virtual Stand realizzati, 2023–2026", n3:"espositori serviti, 2023–2026", n4b:"Pass", n4:"accessi e permessi fotografici in fiera, gestiti e inclusi",
+      galLead:"Il Virtual Stand è uno strumento di comunicazione per i tuoi canali digitali. La pagina dedicata di salonemilano.it offre ulteriore visibilità presso buyer e visitatori, anche dopo la fiera.",
+      galLink:"Vai alla pagina Virtual Stand del Salone",
+      howLabel:"Come funziona",
+      howTitle:"Cinque fasi, il minimo impegno per l’Espositore.",
+      s1t:"Richiesta", s1:"Indicaci i m² dello stand: ricevi preventivo e assistenza.",
+      s2t:"Conferma", s2:"Concordiamo data e ora. Gestiamo pass, accessi e permessi.",
+      s3t:"Mappatura 3D", s3:"Sopralluogo, esigenze e luci. Scansione autonoma a fiera chiusa.",
+      s4t:"Tag prodotto *", s4:"Condividi i contenuti secondo le nostre linee guida: prima, durante o dopo il Salone.",
+      s5t:"Consegna", s5:"Post-produzione, link, iframe, supporto all’integrazione e pubblicazione sul Salone.",
+      tagNote:"* Tag prodotto: coinvolgi i visitatori con contenuti multimediali. Offri un livello di interazione superiore permettendo al visitatore di consultare schede di approfondimento, immagini e video relativi a spazi e prodotti.",
+      band:"Consegna entro 48 ore dalla mappatura.", band2:"Acquisizione a fiera chiusa (indicativamente 19:30–8:30, da concordare).",
+      priceLabel:"Prezzi",
+      priceTitle:"Costi",
+      priceLead:"Il prezzo dipende dalla superficie dello stand. Scrivi i metri quadri e vedi subito il totale.",
+      inc1:"10 Tag prodotto", inc2:"12 mesi di hosting inclusi, con possibilità di rinnovo", inc3:"Pubblicazione nella galleria del Salone", inc4:"Accessi e permesso fotografico Fiera Milano",
+      calcLabel:"Quanti metri quadri è il tuo stand?",
+      eb:"Prezzo Early Booking", ord:"Prezzo ordinario: ", vat:"IVA esclusa",
+      over:"Oltre 400 m² facciamo un preventivo su misura.",
+      note1:"Tag prodotto in più: 15 € l’uno. Rinnovo dopo 12 mesi: 60 € l’anno.",
+      note2:"Early Booking: adesioni entro il 16 febbraio 2027.",
+      brandLabel:"Chi ci ha scelto",
+      useLabel:"Vantaggi e utilizzi", useTitle:"Valorizza il tuo investimento in fiera.",
+      u1t:"Follow-up commerciale", u1:"Condividi stand e collezioni con i buyer e i clienti incontrati in fiera.",
+      u2t:"Sito web", u2:"Integra il Virtual Stand nelle pagine dedicate alle tue collezioni.",
+      u3t:"Export e rete vendita", u3:"Presenta le collezioni a clienti e distributori, anche a distanza.",
+      u4t:"Marketing e comunicazione", u4:"Utilizzalo nelle newsletter, sui social e nelle attività di comunicazione.",
+      brandTitle:"Scelto dai brand del design.",
+      brandMore:"E molti altri, dal 2023 a oggi.",
+      contactLabel:"Contatti",
+      contactTitle:"Richiedi il tuo preventivo.",
+      contactLead:"Lasciaci i dati del tuo stand: ti rispondiamo con il preventivo e tutte le informazioni per procedere.",
+      ctaMail:"Scrivi una e-mail",
+      ctaPdf:"Scarica la presentazione", topPdf:"Presentazione",
+      also:"Su richiesta: schede prodotto avanzate, wishlist, landing page dedicata, Virtual Showroom, render e AI animation.",
+      foot:"Virtual Stand · Salone del Mobile.Milano 2027",
+      fCompany:"Azienda", fName:"Nome e cognome", fEmail:"E-mail", fPhone:"Telefono", opt:"(facoltativo)",
+      fMq:"Superficie dello stand", fStand:"Padiglione e stand", phStand:"es. Pad. 18 · Stand D18",
+      fPrivacy:"Acconsento al trattamento dei dati per ricevere il preventivo, come descritto nell’", fPrivacyLink:"informativa privacy",
+      fSend:"Invia la richiesta", sending:"Invio in corso…",
+      eReq:"Campo obbligatorio", eEmail:"Inserisci un indirizzo e-mail valido", eMq:"Indica i metri quadri dello stand", ePrivacy:"Serve il consenso per inviare la richiesta",
+      failA:"Invio non riuscito. Riprova tra qualche minuto oppure ", failB:"scrivici via e-mail",
+      doneK:"Richiesta inviata", doneT:"Grazie, abbiamo ricevuto la tua richiesta.", doneP:"Ti rispondiamo con il preventivo all’indirizzo {email}. Intanto puoi scaricare la presentazione completa.",
+      orWrite:"Oppure scrivici a",
+      faq:"FAQ del servizio",
+      mailSubject:"Virtual Stand 2027 · Richiesta preventivo",
+      mailBody:"Buongiorno,\n\nvorrei un preventivo per il Virtual Stand al Salone del Mobile.Milano 2027.\n\nAzienda: {company}\nReferente: {name}\nPadiglione e stand: {stand}\nSuperficie: {mq} m²\n\nGrazie",
+      euro:function(n){return n.toLocaleString('it-IT')+' €'},
+      saloneUrl:"https://www.salonemilano.it/it/virtual-stand",
+      title:"Virtual Stand | Salone del Mobile.Milano – Living3D"
+    },
+    en: {
+      heroAlt:"A Salone del Mobile stand turning into its 3D model",
+      chip:"3D tour · tap the points",
+      cardLabel:"Product Tag",
+      pins:[["In-depth product card","Materials, finishes and dimensions, without leaving the tour."],["Image gallery","Close-ups and settings of spaces and products."],["Video","Products and spaces shown in motion."]],
+      pinAria:"Open the Tag: ",
+      heroLabel:"Official partner of the Salone since 2023",
+      heroTitle:"Virtual Stand\nYour stand lives all year round.",
+      heroLead:"We map your stand in 3D during the fair and turn it into a digital tool to present and promote your collections even after the Salone.",
+      heroDate:"13–18 April 2027 · Fiera Milano, Rho",
+      ctaQuote:"Request a quote", ctaQuoteM:"Request the quote", ctaPrice:"Pricing",
+      whatLabel:"What is the Virtual Stand",
+      whatTitle:"Your stand, ready to explore online.",
+      whatLead:"A digital, interactive reproduction of your stand, accessible from computer, tablet and smartphone. Those who missed the fair can discover it, while those who visited can come back and explore the collections in more depth.",
+      what1:"Access via link or QR code, no app needed.",
+      what2:"Self-guided navigation inside the stand in 3D.",
+      what3:"Interactive product cards with images, descriptions and contacts.",
+      what4:"Sharing and embedding across your digital channels.",
+      tourAlt:"The Calligaris stand in the Virtual Stand, with the Nogu table card open",
+      tourCaption:"Calligaris · Salone del Mobile 2026 · actual tour interface", tourLink:"Explore the Virtual Stand",
+      partLabel:"The partnership",
+      partTitle:"Since 2023, Living3D has been the official partner of the Salone del Mobile.Milano for the Virtual Stand service.",
+      n1:"consecutive editions, from 2023 to 2027", n2:"Virtual Stands created, 2023–2026", n3:"exhibitors served, 2023–2026", n4b:"Pass", n4:"fair access and photography permits, handled and included",
+      galLead:"The Virtual Stand is a communication tool for your digital channels. The dedicated page on salonemilano.it offers additional visibility with buyers and visitors, even after the fair.",
+      galLink:"Go to the Salone Virtual Stand page",
+      howLabel:"How it works",
+      howTitle:"Five steps, minimal effort for the Exhibitor.",
+      s1t:"Request", s1:"Tell us your stand size in m²: you get a quote and dedicated support.",
+      s2t:"Confirmation", s2:"We agree on date and time. We handle passes, access and permits.",
+      s3t:"3D mapping", s3:"Site visit, requirements and lighting. Independent scanning after closing hours.",
+      s4t:"Product Tags *", s4:"Share your content following our guidelines: before, during or after the Salone.",
+      s5t:"Delivery", s5:"Post-production, link, iframe, integration support and publication on the Salone website.",
+      tagNote:"* Product Tags: engage visitors with multimedia content. They add a deeper level of interaction, letting visitors open in-depth product cards, images and videos about spaces and products.",
+      band:"Delivery within 48 hours of mapping.", band2:"Capture after closing hours (approximately 7:30 pm – 8:30 am, to be agreed).",
+      priceLabel:"Prices",
+      priceTitle:"Pricing",
+      priceLead:"The price depends on the size of your stand. Enter the square metres and see the total.",
+      inc1:"10 Product Tags", inc2:"12 months of hosting included, with the option to renew", inc3:"Publication in the Salone gallery", inc4:"Fiera Milano access and photography permit",
+      calcLabel:"How many square metres is your stand?",
+      eb:"Early Booking price", ord:"Standard price: ", vat:"VAT excluded",
+      over:"Above 400 m² we prepare a custom quote.",
+      note1:"Extra Product Tags: €15 each. Renewal after 12 months: €60 per year.",
+      note2:"Early Booking: sign up by 16 February 2027.",
+      brandLabel:"Who chose us",
+      useLabel:"Benefits and uses", useTitle:"Make the most of your investment in the fair.",
+      u1t:"Sales follow-up", u1:"Share your stand and collections with the buyers and clients you met at the fair.",
+      u2t:"Website", u2:"Embed the Virtual Stand in the pages dedicated to your collections.",
+      u3t:"Export and sales network", u3:"Present your collections to clients and distributors, even remotely.",
+      u4t:"Marketing and communication", u4:"Use it in newsletters, on social media and across your communication activities.",
+      brandTitle:"Chosen by design brands.",
+      brandMore:"And many more, since 2023.",
+      contactLabel:"Contact",
+      contactTitle:"Request your quote.",
+      contactLead:"Tell us about your stand: we will reply with the quote and everything you need to go ahead.",
+      ctaMail:"Send an e-mail",
+      ctaPdf:"Download the presentation", topPdf:"Presentation",
+      also:"On request: advanced product cards, wishlist, dedicated landing page, Virtual Showroom, renders and AI animation.",
+      foot:"Virtual Stand · Salone del Mobile.Milano 2027",
+      fCompany:"Company", fName:"Full name", fEmail:"E-mail", fPhone:"Phone", opt:"(optional)",
+      fMq:"Stand size", fStand:"Hall and stand", phStand:"e.g. Hall 18 · Stand D18",
+      fPrivacy:"I agree to the processing of my data to receive the quote, as described in the ", fPrivacyLink:"privacy policy",
+      fSend:"Send the request", sending:"Sending…",
+      eReq:"Required field", eEmail:"Enter a valid e-mail address", eMq:"Enter your stand size in m²", ePrivacy:"Consent is required to send the request",
+      failA:"The request could not be sent. Try again in a few minutes or ", failB:"write to us by e-mail",
+      doneK:"Request sent", doneT:"Thank you, we have received your request.", doneP:"We will reply with the quote at {email}. In the meantime, you can download the full presentation.",
+      orWrite:"Or write to us at",
+      faq:"Service FAQ",
+      mailSubject:"Virtual Stand 2027 · Quote request",
+      mailBody:"Hello,\n\nI would like a quote for the Virtual Stand at the Salone del Mobile.Milano 2027.\n\nCompany: {company}\nContact: {name}\nHall and stand: {stand}\nSize: {mq} m²\n\nThank you",
+      euro:function(n){return '€'+n.toLocaleString('en-GB')},
+      saloneUrl:"https://www.salonemilano.it/en/virtual-stand",
+      title:"Virtual Stand | Salone del Mobile.Milano – Living3D"
+    }
+  };
+
+  var lang='it';
+  try{
+    var pl=(location.pathname.match(/^\/(it|en)\/?$/)||[])[1], q=new URLSearchParams(location.search).get('lang'), saved=null;
+    try{saved=localStorage.getItem('l3d-lang')}catch(e){}
+    lang=pl?pl:(q==='en'||q==='it')?q:document.documentElement.lang==='en'?'en':'it';
+  }catch(e){}
+
+  // Monitoraggio anonimo (contatori aggregati, nessun cookie né identificativo)
+  var TR=(function(){
+    var off=location.protocol==='file:'||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true,done={};
+    return function(e,x,key){if(off)return;if(key){if(done[key])return;done[key]=1}
+      var o=x||{};o.e=e;o.l=lang;try{var b=JSON.stringify(o);if(navigator.sendBeacon)navigator.sendBeacon('/api/t',new Blob([b],{type:'text/plain'}));else fetch('/api/t',{method:'POST',body:b,keepalive:true})}catch(_){}}
+  })();
+
+  var mqInput=document.getElementById('mq');
+  function mq(){var v=parseInt(mqInput.value,10);return isNaN(v)||v<1?0:v}
+  function fv(id){var e=document.getElementById(id);return e?e.value.trim():''}
+  function mailHref(){var t=T[lang];return 'mailto:info.virtualstand@living3d.it?subject='+encodeURIComponent(t.mailSubject)+'&body='+encodeURIComponent(t.mailBody.replace('{mq}',fv('f-mq')||mq()||'').replace('{company}',fv('f-company')).replace('{name}',fv('f-name')).replace('{stand}',fv('f-stand')))}
+  function calc(){
+    var t=T[lang],m=mq(),eb=document.getElementById('p-eb'),ord=document.getElementById('p-ord');
+    document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',String(parseInt(c.dataset.mq,10)===m))});
+    if(!m){eb.textContent='—';ord.textContent=''}
+    else if(m>400){eb.textContent='—';ord.textContent=t.over}
+    else{eb.textContent=t.euro(Math.round(m*2.5+330));ord.textContent=t.ord+t.euro(m*3+330)}
+    var fmq=document.getElementById('f-mq');if(fmq&&!fmq.dataset.touched)fmq.value=m||'';
+  }
+  function apply(l){
+    lang=l;var t=T[l];document.documentElement.lang=l;document.title=t.title;
+    document.querySelectorAll('#pdf,.js-pdf').forEach(function(a){a.href='assets/Living3D_VirtualStand_2027_'+(l==='en'?'EN':'IT')+'.pdf'});
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.placeholder=t[el.dataset.i18nPh]||''});
+    document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.dataset.i18n;if(t[k]!==undefined)el.textContent=t[k]});
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){el.alt=t[el.dataset.i18nAlt]||''});
+    document.querySelectorAll('.js-salone').forEach(function(a){a.href=t.saloneUrl});
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.setLang===l))});
+    try{localStorage.setItem('l3d-lang',l)}catch(e){}
+    try{if(location.protocol!=='file:'){var u=new URL(location.href);u.searchParams.delete('lang');u.pathname='/'+l;history.replaceState(null,'',u)}}catch(e){}
+    calc();
+    if(typeof labelPins==='function')labelPins();
+    var fb=document.getElementById('f-submit');if(fb&&fb.disabled)fb.firstElementChild.textContent=t.sending;
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.setLang!==lang)TR('langsw');apply(b.dataset.setLang)})});
+  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){mqInput.value=c.dataset.mq;calc();TR('calc',null,'calc')})});
+  mqInput.addEventListener('input',function(){calc();TR('calc',null,'calc')});
+
+
+  // Hotspot pins on the hero
+  var P=[[0.35,0.70],[0.52,0.585],[0.67,0.64]];
+  var media=document.querySelector('.hero-media'),himg=media.querySelector('img'),wrapPins=document.getElementById('pins'),card=document.getElementById('card'),cur=-1,demo=null,touched=false;
+  var pins=P.map(function(c,i){var b=document.createElement('button');b.type='button';b.className='pin';b.textContent=i+1;b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',function(e){e.stopPropagation();stopDemo();open(cur===i?-1:i);TR('pin',null,'pin')});b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches){stopDemo();open(i);TR('pin',null,'pin')}});wrapPins.appendChild(b);return b});
+  function geo(){var cw=media.clientWidth,ch=media.clientHeight,iw=himg.naturalWidth||1800,ih=himg.naturalHeight||1200,sc=Math.max(cw/iw,ch/ih);return{cw:cw,ch:ch,ox:(cw-iw*sc)/2,oy:(ch-ih*sc)/2,w:iw*sc,h:ih*sc}}
+  function layout(){var g=geo();pins.forEach(function(b,i){var x=g.ox+P[i][0]*g.w,y=g.oy+P[i][1]*g.h;b.style.left=x+'px';b.style.top=y+'px';b.style.display=(x<18||x>g.cw-18)?'none':''});if(cur>=0&&window.innerWidth>=600)place(cur)}
+  function place(i){var b=pins[i],g=geo(),x=parseFloat(b.style.left),y=parseFloat(b.style.top),cw=card.offsetWidth,chh=card.offsetHeight,l=Math.min(Math.max(x-cw/2,10),g.cw-cw-10),below=y-chh-30<10;
+    card.style.left=l+'px';card.style.top=(below?y+28:y-chh-28)+'px';card.classList.toggle('below',below);card.style.setProperty('--ax',(x-l)+'px')}
+  function open(i){var t=T[lang];pins.forEach(function(b,k){b.setAttribute('aria-expanded',String(k===i))});cur=i;
+    if(i<0||pins[i].style.display==='none'){card.classList.remove('open');cur=-1;return}
+    document.getElementById('card-t').textContent=t.pins[i][0];document.getElementById('card-d').textContent=t.pins[i][1];document.getElementById('card-i').className='ico '+['doc','img','vid'][i];card.querySelectorAll('.dots b').forEach(function(d,k){d.classList.toggle('on',k===i)});if(window.innerWidth>=600)place(i);card.classList.add('open')}
+  function labelPins(){var t=T[lang];pins.forEach(function(b,i){b.setAttribute('aria-label',t.pinAria+t.pins[i][0])});if(cur>=0)open(cur)}
+  function stopDemo(){touched=true;if(demo){clearInterval(demo);demo=null}}
+  document.addEventListener('click',function(e){if(!card.contains(e.target)&&cur>=0){stopDemo();open(-1)}});
+  window.addEventListener('resize',layout);
+  if(himg.complete)layout();else himg.addEventListener('load',layout);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Reveal + count-up
+  function countUp(el){var to=+el.dataset.count,t0=null,d=1200;if(reduce){el.textContent=to;return}
+    function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(e.target)}})},{threshold:.15});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  }else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
+
+
+  // Modulo richiesta preventivo
+  var form=document.getElementById('richiesta'),fst=document.getElementById('f-status'),fbtn=document.getElementById('f-submit'),fdone=document.getElementById('f-done'),t0=Date.now();
+  document.getElementById('f-mq').addEventListener('input',function(){this.dataset.touched='1'});
+  document.querySelectorAll('.js-form').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();TR('cta',{p:a.closest('.hero')?'hero':a.closest('#prezzi')?'prezzi':a.closest('#sticky')?'sticky':'other'});var tgt=fdone.hidden?form:fdone;tgt.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(function(){(fdone.hidden?document.getElementById('f-company'):fdone).focus({preventScroll:true})},reduce?0:450)})});
+  form.addEventListener('focusin',function(){TR('fstart',null,'fstart')});
+  var EM=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function check(el){var ok=true,v=el.value.trim();
+    if(el.type==='email')ok=EM.test(v);else if(el.type==='number'){var n=parseInt(v,10);ok=!isNaN(n)&&n>=1&&n<=100000}else ok=!el.required||v.length>0;
+    el.closest('.f').classList.toggle('bad',!ok);el.setAttribute('aria-invalid',String(!ok));return ok}
+  form.querySelectorAll('.f input[required]').forEach(function(el){el.addEventListener('blur',function(){if(el.value.trim())check(el)});el.addEventListener('input',function(){if(el.closest('.f').classList.contains('bad'))check(el)})});
+  var priv=document.getElementById('f-privacy'),perr=form.querySelector('.ferr-privacy');
+  priv.addEventListener('change',function(){if(priv.checked)perr.classList.remove('show')});
+  form.addEventListener('submit',function(e){e.preventDefault();var t=T[lang],first=null;
+    form.querySelectorAll('.f input[required]').forEach(function(el){if(!check(el)&&!first)first=el});
+    if(!priv.checked){perr.classList.add('show');if(!first)first=priv}
+    if(first){first.focus();TR('ferr');return}
+    var data={company:fv('f-company'),name:fv('f-name'),email:fv('f-email'),phone:fv('f-phone'),mq:parseInt(fv('f-mq'),10),stand:fv('f-stand'),privacy:true,lang:lang,website:fv('f-website'),t:t0,page:location.href};
+    fbtn.disabled=true;fbtn.firstElementChild.textContent=t.sending;fst.textContent='';
+    var ctl=('AbortController' in window)?new AbortController():null;var to=setTimeout(function(){if(ctl)ctl.abort()},15000);
+    fetch('/api/richiesta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!j.ok)throw new Error('fail');return j})})
+      .then(function(){clearTimeout(to);var tt=T[lang];form.hidden=true;form.style.display='none';fdone.hidden=false;
+        document.getElementById('f-done-p').textContent=tt.doneP.replace('{email}',data.email);fdone.focus();
+        try{if(window.gtag)gtag('event','generate_lead',{value:data.mq});if(window.plausible)plausible('Richiesta preventivo')}catch(x){}})
+      .catch(function(){clearTimeout(to);var tt=T[lang];fbtn.disabled=false;fbtn.firstElementChild.textContent=tt.fSend;
+        fst.textContent=tt.failA;var a=document.createElement('a');a.href=mailHref();a.textContent=tt.failB;fst.appendChild(a);fst.appendChild(document.createTextNode('.'))});
+  });
+
+  var sticky=document.getElementById('sticky'),hero=document.querySelector('.hero'),contact=document.getElementById('contatti');
+  function onScroll(){var hb=hero.getBoundingClientRect().bottom,ct=contact.getBoundingClientRect().top;sticky.classList.toggle('on',hb<0&&ct>window.innerHeight*0.6)}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  pins.forEach(function(b,i){setTimeout(function(){b.classList.add('show')},reduce?0:600+3200*P[i][0])});
+  if(!reduce){setTimeout(function(){if(touched)return;var k=0;var visible=function(){return pins.map(function(b,i){return b.style.display==='none'?-1:i}).filter(function(i){return i>=0})};var v=visible();if(!v.length)return;open(v[0]);demo=setInterval(function(){v=visible();k=(k+1)%v.length;open(v[k])},2800)},4300)}
+  var qp=new URLSearchParams(location.search).get('pin');if(qp){touched=true;setTimeout(function(){open(+qp-1)},50)}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;
+    if(a.id==='pdf'||a.classList.contains('js-pdf'))TR('pdf');else if((a.getAttribute('href')||'').indexOf('mailto:')===0)TR('mail');else if((a.getAttribute('href')||'').indexOf('faq')>-1)TR('faq')});
+  if('IntersectionObserver' in window){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){TR('sec',{s:e.target.id},'sec'+e.target.id);so.unobserve(e.target)}})},{rootMargin:'-45% 0px -45% 0px'});
+    ['cose','salone','come','prezzi','brand','contatti'].forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el)})}
+  (function(){var first=false;try{first=!sessionStorage.getItem('l3d-v');sessionStorage.setItem('l3d-v','1')}catch(_){}
+    var w=window.innerWidth,dev=w<600?'mobile':w<1024?'tablet':'desktop',src='';
+    try{src=new URLSearchParams(location.search).get('utm_source')||'';if(!src&&document.referrer){var h=new URL(document.referrer).hostname;if(h!==location.hostname)src=h}}catch(_){}
+    TR('view',{v:first?1:0,d:dev,r:src})})();
+  apply(lang);onScroll();
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,11 @@
 Landing page bilingue (IT/EN) per salone.living3d.it, con modulo di richiesta preventivo.
 
 ```
-index.html            pagina (IT/EN, lingua da ?lang=, browser o scelta utente)
+src/page.html         sorgente unica della pagina (testi IT/EN nel dizionario T)
+scripts/build.mjs     genera it.html, en.html, index.html, sitemap.xml e robots.txt
+                      con i testi già scritti nell'HTML (SEO). Dopo ogni modifica:
+                      node scripts/build.mjs
+it.html / en.html     pagine pubblicate su /it e /en (/ porta a /it, /?lang=en a /en)
 assets/               immagini, loghi, PDF della presentazione
 api/richiesta.js      funzione Vercel che riceve il modulo e invia le e-mail con Resend
 api/t.js              raccoglie gli eventi anonimi della pagina (contatori giornalieri)

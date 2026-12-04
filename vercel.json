@@ -41,16 +41,34 @@
     {
       "source": "/monitor",
       "destination": "/api/monitor"
-    },
-    {
-      "source": "/en",
-      "destination": "/"
     }
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "destination": "/it",
+      "permanent": false
+    },
+    {
       "source": "/en/",
       "destination": "/en",
+      "permanent": true
+    },
+    {
+      "source": "/it/",
+      "destination": "/it",
       "permanent": true
     }
   ]
